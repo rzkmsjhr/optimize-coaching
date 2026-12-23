@@ -1,0 +1,42 @@
+---
+/**
+ * Section: short statements in a checkerboard with photos. Text and photo swap places
+ * in every item, so the pattern continues at 1, 2 and 4 columns.
+ */
+import Container from '../atoms/Container.astro';
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import Text from '../atoms/Text.astro';
+import SectionIntro from '../molecules/SectionIntro.astro';
+import { getPhoto } from '../../lib/photos';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  items?: Array<{ title: string; description?: string; photo?: string | null }>;
+}
+
+const { heading, description, items = [] } = Astro.props;
+const tiles = await Promise.all(items.map(async (item) => ({ ...item, photo: await getPhoto(item.photo) })));
+---
+
+<section class="bg-neutral-950 text-white">
+  <Container class="py-16 lg:py-24">
+    <SectionIntro heading={heading} description={description} tone="inverse" />
+  </Container>
+  <ul class="mx-auto grid max-w-[120rem] gap-px border-y border-neutral-800 bg-neutral-800 sm:grid-cols-2 lg:grid-cols-4">
+    {tiles.map((item, i) => (
+      <li class="grid grid-cols-2 gap-px sm:grid-cols-1 sm:grid-rows-2">
+        <div class:list={['flex min-h-56 min-w-0 flex-col justify-between gap-6 bg-neutral-950 p-5 sm:min-h-72 lg:min-h-80 lg:py-10 xl:px-12', i % 2 === 1 && 'order-2']}>
+          <Heading as="h3" size="sm" tone="inverse" class="text-2xl hyphens-auto wrap-break-word sm:text-3xl">{item.title}</Heading>
+          {item.description && <Text size="sm" tone="inverse-muted">{item.description}</Text>}
+        </div>
+        <div class:list={['relative bg-neutral-900', i % 2 === 1 && 'order-1']}>
+          {item.photo && (
+            <Photo photo={item.photo} alt="" sizes="(min-width: 1024px) 25vw, 50vw" class="absolute inset-0 h-full w-full" />
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

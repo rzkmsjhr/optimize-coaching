@@ -1,0 +1,40 @@
+---
+/**
+ * Section: customer reviews. The first one leads: its `highlight` (a literal part of the
+ * review) is set as large as a headline. The others follow in smaller type.
+ */
+import Section from '../atoms/Section.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  heading?: string;
+  items?: Array<{ quote: string; highlight?: string; author: string }>;
+}
+
+const { heading, items = [] } = Astro.props;
+const [lead, ...others] = items;
+---
+
+{lead && (
+  <Section spacing="lg" divider={false}>
+    {heading && <Heading size="sm" class="border-b-2 border-neutral-950 pb-4">{heading}</Heading>}
+    <figure class="grid gap-8 py-10 lg:grid-cols-12 lg:gap-x-16 lg:py-16">
+      <blockquote class="contents">
+        {lead.highlight && <Heading as="p" size="2xl" tone="inherit" class="text-brand-600 lg:col-span-7 lg:row-span-2">{lead.highlight}</Heading>}
+        <Text size="lead" tone="default" class="self-end lg:col-span-5">{lead.quote}</Text>
+      </blockquote>
+      <figcaption class="text-lg font-bold text-neutral-950 lg:col-span-5">{lead.author}</figcaption>
+    </figure>
+    {others.length > 0 && (
+      <div class="grid border-t border-neutral-300 md:grid-cols-2 md:divide-x md:divide-neutral-300">
+        {others.map((r) => (
+          <figure class="py-8 not-first:border-t not-first:border-neutral-300 md:px-10 md:not-first:border-t-0 md:first:pl-0 md:last:pr-0 lg:py-12">
+            <blockquote><Text tone="default" class="lg:text-lg">{r.quote}</Text></blockquote>
+            <figcaption class="mt-5 text-lg font-bold text-neutral-950">{r.author}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+  </Section>
+)}

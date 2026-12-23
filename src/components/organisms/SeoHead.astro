@@ -46,11 +46,11 @@ export interface SeoProps {
 
 type Props = SeoProps;
 
-const { title, description, image, noindex = false, schemaType = 'WebPage', faqs = [], breadcrumbs, language = 'en', article } =
+const { title, description, image, noindex = false, schemaType = 'WebPage', faqs = [], breadcrumbs, language = 'nl', article } =
   Astro.props;
 
 const settings = await getSiteSettings();
-const siteName = settings?.agencyName || 'Standard Agency';
+const siteName = settings?.agencyName || 'Optimize Coaching';
 const site = Astro.site;
 const canonical = absoluteUrl(Astro.url.pathname, site);
 const home = absoluteUrl('/', site);

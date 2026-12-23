@@ -1,0 +1,138 @@
+{
+  "title": "Online coaching vanaf €79,99 per maand | Optimize Coaching",
+  "description": "Online coaching met een trainingsschema op maat, uitleg bij elke oefening en een coach die meekijkt. Kies met of zonder voedingsschema. Vanaf €79,99 per maand.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "title": "Online\ncoaching",
+        "subtitle": "Train waar en wanneer je wilt, met een schema dat voor jou is gemaakt en een coach die je kunt bereiken.",
+        "layout": "compact",
+        "photo": "corne-cable",
+        "primaryCtaText": "Bekijk de pakketten",
+        "primaryCtaLink": "#pakketten",
+        "secondaryCtaText": "Plan je intake",
+        "secondaryCtaLink": "/contact/?pakket=online-coaching",
+        "facts": []
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "heading": "Je schema past\nbij jouw week",
+        "description": "Of je nu massa wilt opbouwen, wilt afvallen of je benen, billen en buik wilt trainen: we beginnen met een gratis intake en maken daarna je schema.",
+        "tone": "light",
+        "photo": "sportster-gym",
+        "photoSide": "right",
+        "photoColor": false,
+        "items": [
+          {
+            "title": "Jouw doel",
+            "description": "Wat je wilt bereiken bepaalt de oefeningen en de opbouw."
+          },
+          {
+            "title": "Jouw niveau",
+            "description": "Beginner of al jaren bezig: je start op het niveau waar je nu bent."
+          },
+          {
+            "title": "Jouw week",
+            "description": "Het schema past bij de dagen waarop jij kunt trainen."
+          },
+          {
+            "title": "Jouw lichaam en materiaal",
+            "description": "We houden rekening met blessures en met de apparatuur die je hebt."
+          },
+          {
+            "title": "Uitleg bij elke oefening",
+            "description": "Je ziet precies hoe je een oefening uitvoert."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "packages",
+      "value": {
+        "heading": "Online,\nmet of zonder\nvoedingsschema",
+        "description": "Wil je alleen een trainingsschema, of ook hulp met wat je eet? Je kunt allebei kiezen.",
+        "withoutText": "Je krijgt training op maat en eet zoals je dat zelf wilt.",
+        "withText": "Je krijgt training op maat en een voedingsschema dat je coach voor je instelt.",
+        "items": [
+          {
+            "name": "Online Coaching",
+            "mealPlan": false,
+            "pricePrefix": "Vanaf",
+            "price": "€79,99",
+            "priceSuffix": "per maand",
+            "description": "Je traint zelf, met een schema dat voor jou is gemaakt.",
+            "featuresList": "Gratis intake\nTrainingsschema op jouw doel, niveau en weekplanning\nRekening met blessures en de apparatuur die je hebt\nDuidelijke uitleg bij elke oefening",
+            "ctaText": "Kies Online Coaching",
+            "ctaLink": "/contact/?pakket=online-coaching"
+          },
+          {
+            "name": "Online Coaching Premium",
+            "mealPlan": true,
+            "pricePrefix": "",
+            "price": "€149,99",
+            "priceSuffix": "per maand",
+            "description": "Online begeleiding op training en voeding, met twee keer per maand een personal training.",
+            "featuresList": "2 personal trainingen per maand\nVoedingsschema met keuze uit ruim 1500 recepten\nVoedingsapp VYTAL\nElke week een check-in\nPersoonlijk trainingsprogramma, logboek en videoanalyse\n24/7 ondersteuning, reactie binnen 24 uur",
+            "ctaText": "Kies Premium",
+            "ctaLink": "/contact/?pakket=online-coaching-premium"
+          }
+        ],
+        "extrasHeading": "Los erbij",
+        "extras": [
+          {
+            "title": "Voedingsapp VYTAL",
+            "detail": "Of €95 per jaar. Inbegrepen bij Premium en All-in.",
+            "price": "€9,99 per maand"
+          },
+          {
+            "title": "Los trainingsschema",
+            "detail": "Inclusief gratis intake",
+            "price": "€55"
+          },
+          {
+            "title": "Losse personal training",
+            "detail": "Bij een pakket. Met Online Coaching Premium krijg je 10% korting.",
+            "price": "€45 per sessie"
+          }
+        ],
+        "note": "Een traject duurt een half jaar, een jaar of anderhalf jaar. Dat bespreken we in de intake."
+      }
+    },
+    {
+      "discriminant": "results",
+      "value": {
+        "heading": "Resultaten\nvan klanten",
+        "description": "Voor en na een traject bij Optimize Coaching. Resultaten verschillen per persoon.",
+        "items": [
+          {
+            "photo": "resultaat-1"
+          },
+          {
+            "photo": "resultaat-2"
+          },
+          {
+            "photo": "resultaat-3"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "ctaBanner",
+      "value": {
+        "heading": "Klaar om\nte starten?",
+        "subtitle": "Vertel ons wat je wilt bereiken. In de intake kijken we welk pakket daarbij past.",
+        "primaryCtaText": "Plan je intake",
+        "primaryCtaLink": "/contact/"
+      }
+    }
+  ]
+}

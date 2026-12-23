@@ -1,0 +1,22 @@
+---
+/** Molecule: a large section title on the left with its introduction on the right (below it on small screens). */
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  tone?: 'default' | 'inverse';
+  class?: string;
+}
+
+const { heading, description, tone = 'default', class: className } = Astro.props;
+---
+
+{(heading || description) && (
+  <div class={cn('grid gap-6 lg:grid-cols-[1fr_minmax(0,30rem)] lg:items-end lg:gap-16', className)}>
+    {heading && <Heading size="xl" tone={tone} class="whitespace-pre-line">{heading}</Heading>}
+    {description && <Text size="lead" tone={tone === 'inverse' ? 'inverse-muted' : 'default'}>{description}</Text>}
+  </div>
+)}

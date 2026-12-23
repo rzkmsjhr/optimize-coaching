@@ -1,0 +1,59 @@
+---
+/** Section: who the coach is. The name overlaps the portrait. */
+import Section from '../atoms/Section.astro';
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import Text from '../atoms/Text.astro';
+import CtaGroup from '../molecules/CtaGroup.astro';
+import { getPhoto } from '../../lib/photos';
+
+interface Props {
+  heading: string;
+  body?: string;
+  photo?: string | null;
+  factsHeading?: string;
+  factsList?: string;
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+const { heading, body = '', photo: photoSlug, factsHeading, factsList = '', ctaText, ctaLink } = Astro.props;
+const photo = await getPhoto(photoSlug);
+const paragraphs = body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const facts = factsList.split('\n').map((f) => f.trim()).filter(Boolean);
+---
+
+<Section tone="inverse" spacing="lg">
+  <div class="grid lg:grid-cols-12 lg:items-end">
+    {photo && (
+      <div class="relative lg:col-span-6 lg:col-start-1 lg:row-start-1">
+        <Photo
+          photo={photo}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="aspect-square w-full lg:aspect-4/5"
+        />
+        {/* Shade on the side where the name crosses the photo */}
+        <div class="absolute inset-0 bg-linear-to-t from-neutral-950 to-transparent to-45% lg:bg-linear-to-l lg:from-neutral-950/90 lg:via-neutral-950/60 lg:via-36% lg:to-60%"></div>
+      </div>
+    )}
+    <div class="relative -mt-14 lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:mt-0 lg:pb-12">
+      <Heading size="2xl" tone="inverse" class="whitespace-pre-line">{heading}</Heading>
+      <div class="mt-8 grid gap-8 lg:mt-12 lg:ml-[25%] lg:pl-12">
+        {paragraphs.length > 0 && (
+          <div class="space-y-4">
+            {paragraphs.map((p) => <Text tone="inverse-muted" class="lg:text-lg">{p}</Text>)}
+          </div>
+        )}
+        {facts.length > 0 && (
+          <div>
+            {factsHeading && <p class="font-bold">{factsHeading}</p>}
+            <ul class="mt-3 border-t border-neutral-700">
+              {facts.map((f) => <li class="border-b border-neutral-700 py-3 text-neutral-200">{f}</li>)}
+            </ul>
+          </div>
+        )}
+        <CtaGroup tone="dark" secondaryText={ctaText} secondaryHref={ctaLink} />
+      </div>
+    </div>
+  </div>
+</Section>

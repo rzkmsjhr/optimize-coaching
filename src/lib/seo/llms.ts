@@ -11,8 +11,8 @@ type Value = Record<string, unknown>;
 
 const HEADING_KEYS = ['heading', 'title'];
 const TEXT_KEYS = ['subtitle', 'description', 'body'];
-const ITEM_TITLE_KEYS = ['title', 'name', 'client', 'label', 'question'];
-const ITEM_SKIP_KEYS = new Set(['link', 'ctaLink', 'href', 'isPopular', 'ctaLabel']);
+const ITEM_TITLE_KEYS = ['title', 'name', 'label', 'question'];
+const ITEM_SKIP_KEYS = new Set(['link', 'ctaLink', 'href', 'ctaText', 'photo', 'highlight']);
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 

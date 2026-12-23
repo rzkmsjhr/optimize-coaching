@@ -14,31 +14,31 @@
   --color-white: #fff;
   --color-black: #000;
 
-  /* Neutral: text, surfaces, borders (default: Tailwind slate) */
-  --color-neutral-50: oklch(98.4% 0.003 247.858);
-  --color-neutral-100: oklch(96.8% 0.007 247.896);
-  --color-neutral-200: oklch(92.9% 0.013 255.508);
-  --color-neutral-300: oklch(86.9% 0.022 252.894);
-  --color-neutral-400: oklch(70.4% 0.04 256.788);
-  --color-neutral-500: oklch(55.4% 0.046 257.417);
-  --color-neutral-600: oklch(44.6% 0.043 257.281);
-  --color-neutral-700: oklch(37.2% 0.044 257.287);
-  --color-neutral-800: oklch(27.9% 0.041 260.031);
-  --color-neutral-900: oklch(20.8% 0.042 265.755);
-  --color-neutral-950: oklch(12.9% 0.042 264.695);
+  /* Neutral: near-black without a blue tint, so the brand blue is the only color on the page */
+  --color-neutral-50: #f6f7f7;
+  --color-neutral-100: #eeeff0;
+  --color-neutral-200: #dfe1e3;
+  --color-neutral-300: #c6c9cc;
+  --color-neutral-400: #9ba0a5;
+  --color-neutral-500: #6b7075;
+  --color-neutral-600: #55595e;
+  --color-neutral-700: #3a3e42;
+  --color-neutral-800: #232629;
+  --color-neutral-900: #141618;
+  --color-neutral-950: #0b0c0d;
 
-  /* Brand: accents, highlights, featured states (default: Tailwind indigo) */
-  --color-brand-50: oklch(96.2% 0.018 272.314);
-  --color-brand-100: oklch(93% 0.034 272.788);
-  --color-brand-200: oklch(87% 0.065 274.039);
-  --color-brand-300: oklch(78.5% 0.115 274.713);
-  --color-brand-400: oklch(67.3% 0.182 276.935);
-  --color-brand-500: oklch(58.5% 0.233 277.117);
-  --color-brand-600: oklch(51.1% 0.262 276.966);
-  --color-brand-700: oklch(45.7% 0.24 277.023);
-  --color-brand-800: oklch(39.8% 0.195 277.366);
-  --color-brand-900: oklch(35.9% 0.144 278.697);
-  --color-brand-950: oklch(25.7% 0.09 281.288);
+  /* Brand: the Optimize Coaching blue. 600 (#2d6dae) is the exact logo and website color */
+  --color-brand-50: #eff5fb;
+  --color-brand-100: #dce9f6;
+  --color-brand-200: #bad3ed;
+  --color-brand-300: #8db7e0;
+  --color-brand-400: #5c98d1;
+  --color-brand-500: #3a7dc0;
+  --color-brand-600: #2d6dae;
+  --color-brand-700: #255a91;
+  --color-brand-800: #214b76;
+  --color-brand-900: #1d3e60;
+  --color-brand-950: #12273e;
 
   /* Status colors */
   --color-success-50: oklch(97.9% 0.021 166.113);
@@ -75,19 +75,122 @@
   --color-danger-900: oklch(41% 0.159 10.272);
   --color-danger-950: oklch(27.1% 0.105 12.094);
 
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Typography: one family in two widths. Condensed for headings, normal for reading */
+  --font-sans: 'Sofia Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed', 'Arial Narrow', Impact, ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Shape: square everywhere. The 45-degree notch (below) is the only corner treatment */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
 }
 
 @layer base {
   :root {
     color-scheme: light;
+    --focus-color: var(--color-brand-400);
+  }
+
+  html {
+    /* The page opens and closes on dark sections, so overscroll shows dark too */
+    background-color: var(--color-neutral-950);
+    scroll-padding-top: 6rem;
+  }
+
+  /* The page behind the open mobile menu stays put */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply font-sans antialiased text-neutral-800 bg-white selection:bg-neutral-900 selection:text-white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply font-sans antialiased text-neutral-800 bg-white selection:bg-brand-600 selection:text-white;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label:has(input[type='radio'], input[type='checkbox']) {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+}
+
+/*
+ * The notch: a corner cut at 45 degrees, taken from the four diagonal dumbbells in the
+ * logo. It is painted as a background, so focus outlines are never clipped.
+ * Use as `notch notch-brand-600`; set another color on hover.
+ */
+@utility notch {
+  background-image: linear-gradient(-45deg, transparent var(--notch-size, 0.75rem), var(--notch-color) 0);
+}
+@utility notch-* {
+  --notch-color: --value(--color-*);
+}
+@utility notch-lg {
+  --notch-size: 1.75rem;
+}
+
+/* On blue surfaces the blue focus ring would disappear. */
+@utility focus-white {
+  --focus-color: var(--color-white);
+}
+
+/*
+ * Scroll motion, in two places only: the hero photo moves slower than its headline
+ * (depth), and the closing headline slides in sideways (it ends the page).
+ * Decorative, so browsers without support simply show the still version.
+ */
+@keyframes hero-drift {
+  to {
+    transform: translateY(14%);
+  }
+}
+@keyframes headline-slide {
+  from {
+    transform: translateX(18%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-scene] {
+      view-timeline: --scene;
+      /* The default counts the page's scroll-padding, which starts the drift before any scroll. */
+      view-timeline-inset: 0px;
+    }
+    [data-motion='hero-drift'] {
+      animation: hero-drift linear both;
+      animation-range: exit 0% exit 100%;
+    }
+    [data-motion='headline-slide'] {
+      animation: headline-slide linear both;
+      animation-range: entry 0% cover 50%;
+    }
+    /* A rule of its own, after the shorthands. In the same rule the CSS minifier folds the
+       timeline into `animation`, which browsers reject, and the motion is gone in production. */
+    [data-scene] [data-motion] {
+      animation-timeline: --scene;
+    }
   }
 }
 

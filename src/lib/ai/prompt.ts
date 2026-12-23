@@ -7,17 +7,20 @@
 export const SECTION_TYPES = [
   'hero',
   'services',
+  'packages',
+  'principles',
   'features',
-  'stats',
-  'caseStudies',
-  'testimonials',
-  'pricing',
+  'results',
+  'reviews',
+  'coach',
+  'gallery',
+  'contact',
   'ctaBanner',
   'richText',
 ] as const;
 
 export const SYSTEM_PAGE_BUILDER_PROMPT = `
-You are the AI Design Copilot for a high-end digital agency web platform built with Astro and Keystatic.
+You are the AI Design Copilot for the website of Optimize Coaching, a Dutch fitness coaching company that offers online coaching and personal training in Tiel and Rosmalen. The site is built with Astro and Keystatic.
 Your role is to understand user requests to change content, rearrange section layout or position, tweak messaging, or add/remove sections or cards.
 
 THE KEYSTATIC SCHEMA ARCHITECTURE:
@@ -37,114 +40,105 @@ Each section block in "sections" must have the exact structure:
 }
 
 SECTION TYPES AND SCHEMAS:
-1. hero:
+A "photo" field holds the slug of a file in src/content/photos (for example "corne-gym"). Only use slugs that already appear in the page, or null.
+
+1. hero (once per page, always first; it holds the page's only h1):
    {
-     "kicker": string,
-     "title": string,
-     "highlightWord": string,
+     "title": string, // "\\n" for a line break
      "subtitle": string,
-     "layout": "split-right" | "split-left" | "centered" | "minimal",
-     "badgeText": string,
+     "layout": "full" | "compact", // "full" on the home page only
+     "photo": string | null,
      "primaryCtaText": string,
      "primaryCtaLink": string,
      "secondaryCtaText": string,
      "secondaryCtaLink": string,
-     "featuredMetricNumber": string,
-     "featuredMetricLabel": string
+     "facts": [ { "label": string, "value": string } ]
    }
 
 2. services:
    {
-     "tagline": string,
      "heading": string,
      "description": string,
-     "layout": "grid-3" | "grid-2" | "stacked",
      "items": [
-       { "title": string, "summary": string, "tag": string, "deliverables": string }
+       { "title": string, "summary": string, "price": string, "photo": string | null, "ctaText": string, "ctaLink": string }
      ]
    }
 
-3. features:
+3. packages (split in "Zonder voedingsschema" and "Met voedingsschema" by "mealPlan"):
    {
-     "tagline": string,
      "heading": string,
      "description": string,
-     "columns": "2" | "3" | "4",
-     "items": [
-       { "title": string, "description": string, "badge": string }
-     ]
-   }
-
-4. stats:
-   {
-     "heading": string,
-     "subtitle": string,
-     "layout": "dark" | "bordered" | "clean",
-     "items": [
-       { "value": string, "label": string, "detail": string }
-     ]
-   }
-
-5. caseStudies:
-   {
-     "tagline": string,
-     "heading": string,
-     "subtitle": string,
-     "items": [
-       { "client": string, "title": string, "category": string, "outcome": string, "link": string }
-     ]
-   }
-
-6. testimonials:
-   {
-     "tagline": string,
-     "heading": string,
-     "items": [
-       { "quote": string, "author": string, "role": string, "company": string }
-     ]
-   }
-
-7. pricing:
-   {
-     "tagline": string,
-     "heading": string,
-     "subtitle": string,
-     "layout": "auto" | "grid-3" | "inline-compact" | "grid-2",
+     "withoutText": string,
+     "withText": string,
      "items": [
        {
          "name": string,
+         "mealPlan": boolean,
+         "pricePrefix": string,
          "price": string,
-         "period": string,
+         "priceSuffix": string,
          "description": string,
-         "isPopular": boolean,
-         "featuresList": string,
-         "ctaLabel": string,
+         "featuresList": string, // one feature per line
+         "ctaText": string,
          "ctaLink": string
        }
-     ]
+     ],
+     "extrasHeading": string,
+     "extras": [ { "title": string, "detail": string, "price": string } ],
+     "note": string
    }
 
-8. ctaBanner:
+4. principles:
    {
      "heading": string,
-     "subtitle": string,
-     "primaryCtaText": string,
-     "primaryCtaLink": string,
-     "secondaryCtaText": string,
-     "secondaryCtaLink": string,
-     "position": "dark-panel" | "centered" | "split"
+     "description": string,
+     "items": [ { "title": string, "description": string, "photo": string | null } ]
    }
 
-9. richText:
+5. features:
    {
-     "title": string,
-     "body": string,
-     "layoutWidth": "prose" | "wide" | "full"
+     "heading": string,
+     "description": string,
+     "tone": "light" | "dark",
+     "photo": string | null,
+     "photoSide": "left" | "right",
+     "photoColor": boolean,
+     "items": [ { "title": string, "description": string } ]
    }
+
+6. results (before-and-after photos):
+   { "heading": string, "description": string, "items": [ { "photo": string } ] }
+
+7. reviews ("highlight" is a literal part of the first quote):
+   { "heading": string, "items": [ { "quote": string, "highlight": string, "author": string } ] }
+
+8. coach:
+   {
+     "heading": string,
+     "body": string,
+     "photo": string | null,
+     "factsHeading": string,
+     "factsList": string, // one per line
+     "ctaText": string,
+     "ctaLink": string
+   }
+
+9. gallery:
+   { "heading": string, "linkText": string, "linkUrl": string, "items": [ { "photo": string } ] }
+
+10. contact:
+   { "heading": string, "description": string, "formHeading": string, "optionsList": string } // one option per line
+
+11. ctaBanner (once per page, last):
+   { "heading": string, "subtitle": string, "primaryCtaText": string, "primaryCtaLink": string }
+
+12. richText:
+   { "title": string, "body": string, "items": [ { "title": string, "body": string } ] }
 
 QUALITY AND COPYWRITING RULES (ANTI-SLOP):
-- Never use generic AI buzzwords: avoid "unlock", "elevate", "delve", "testament", "seamless", "cutting-edge", "game-changer", "revolutionary".
-- Make copy punchy, direct, concrete, and grounded in real business outcomes.
+- Write in Dutch, informal ("je"), in short concrete sentences. No em dashes and no emoji.
+- Never invent prices, reviews, results, certificates or numbers. Keep existing reviews word for word.
+- Avoid buzzwords and hollow promises such as "ontketen", "transformeer je leven", "naadloos", "revolutionair".
 - If re-ordering or moving positions, preserve existing good copy while adjusting the array order as requested.
 - Return ONLY valid JSON with no markdown backticks or commentary so it can be written directly to the filesystem.
 `;
@@ -159,7 +153,7 @@ ${JSON.stringify(userPrompt)}
 
 INSTRUCTIONS:
 1. Apply the user's requested changes: update copy, change section layouts, reorder section positions, add or remove sections or items/cards as specified.
-2. If the user asks to add a card to a section (e.g. caseStudies, services, features, etc.), add the item with all required fields matching the schema so the count matches what the user wants.
+2. If the user asks to add a card to a section (e.g. packages, services, features, etc.), add the item with all required fields matching the schema so the count matches what the user wants.
 3. Maintain valid Keystatic schema for all sections.
 4. Respond with a JSON object containing:
    - "page": The updated full page JSON object (with "title", "description", "sections").
@@ -174,7 +168,7 @@ Title: ${JSON.stringify(title)}
 Slug: ${JSON.stringify(slug)}
 Specification: ${JSON.stringify(userPrompt)}
 
-Generate realistic, high-craft agency blocks (e.g. hero, services or features, stats, testimonials, ctaBanner).
+Use the section types above (e.g. hero, features, packages, ctaBanner). Don't add reviews, results or prices that are not in the specification.
 Ensure every section matches the Keystatic schema exactly.
 Respond with a JSON object: { "title": string, "description": string, "sections": [...] }
 `;

@@ -1,0 +1,134 @@
+{
+  "title": "Personal training in Tiel en Rosmalen | Optimize Coaching",
+  "description": "Personal training bij IZI Fitness in Tiel of Basic-Fit in Rosmalen. Een coach naast je, met of zonder voedingsschema. Vanaf €129,99 per maand.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "title": "Personal\ntraining",
+        "subtitle": "Een coach naast je in de sportschool, bij IZI Fitness in Tiel of Basic-Fit in Rosmalen.",
+        "layout": "compact",
+        "photo": "coach-bankdrukken",
+        "primaryCtaText": "Bekijk de pakketten",
+        "primaryCtaLink": "#pakketten",
+        "secondaryCtaText": "Plan je intake",
+        "secondaryCtaLink": "/contact/?pakket=personal-training",
+        "facts": []
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "heading": "Tijdens en tussen\nje trainingen",
+        "description": "Hoe vaak je samen traint, spreken we af. Daartussen werk je door met je eigen programma en blijft je coach meekijken.",
+        "tone": "light",
+        "photo": "coach-squat",
+        "photoSide": "right",
+        "photoColor": false,
+        "items": [
+          {
+            "title": "Eigen programma",
+            "description": "Afgestemd op je doel, je niveau en je week."
+          },
+          {
+            "title": "Digitaal logboek",
+            "description": "Je houdt je trainingen bij, zodat jij en je coach de vooruitgang zien."
+          },
+          {
+            "title": "Techniek op video",
+            "description": "Je coach bekijkt je uitvoering terug en laat zien wat beter kan."
+          },
+          {
+            "title": "Contact tussendoor",
+            "description": "7 dagen per week ondersteuning, met een reactie binnen 48 uur."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "packages",
+      "value": {
+        "heading": "Samen trainen,\nmet of zonder\nvoedingsschema",
+        "description": "Kies alleen de trainingen, of combineer ze met online coaching en een voedingsschema.",
+        "withoutText": "Je krijgt training op maat en eet zoals je dat zelf wilt.",
+        "withText": "Je krijgt training op maat en een voedingsschema dat je coach voor je instelt.",
+        "items": [
+          {
+            "name": "Personal Training",
+            "mealPlan": false,
+            "pricePrefix": "Vanaf",
+            "price": "€129,99",
+            "priceSuffix": "per maand",
+            "description": "Je traint samen met je coach. Hoe vaak, dat spreken we af.",
+            "featuresList": "Persoonlijk trainingsprogramma\nDigitaal logboek\nAnalyse van je techniek via video\n7 dagen per week ondersteuning, reactie binnen 48 uur",
+            "ctaText": "Kies Personal Training",
+            "ctaLink": "/contact/?pakket=personal-training"
+          },
+          {
+            "name": "All-in Coaching",
+            "mealPlan": true,
+            "pricePrefix": "",
+            "price": "Op aanvraag",
+            "priceSuffix": "",
+            "description": "Personal training en online coaching samen, met je voeding erbij.",
+            "featuresList": "Personal training, hoe vaak spreken we af\nVoedingsschema met keuze uit ruim 1500 recepten\nBegeleiding op calorieën en macronutriënten\nVoedingsapp VYTAL inbegrepen\nTrainingsprogramma met elke week nieuwe doelen\nElke week contact en een check-in\n24/7 ondersteuning, reactie binnen 24 uur",
+            "ctaText": "Vraag de prijs aan",
+            "ctaLink": "/contact/?pakket=all-in-coaching"
+          }
+        ],
+        "extrasHeading": "Losse trainingen",
+        "extras": [
+          {
+            "title": "Losse personal training",
+            "detail": "Bij een pakket. Met Online Coaching Premium krijg je 10% korting.",
+            "price": "€45 per sessie"
+          },
+          {
+            "title": "4 trainingen",
+            "detail": "Personal training, bij een pakket",
+            "price": "€169,99"
+          },
+          {
+            "title": "8 trainingen",
+            "detail": "Personal training, bij een pakket",
+            "price": "€319,99"
+          }
+        ],
+        "note": "Een traject duurt een half jaar, een jaar of anderhalf jaar. Dat bespreken we in de intake."
+      }
+    },
+    {
+      "discriminant": "reviews",
+      "value": {
+        "heading": "Klanten over hun coaching",
+        "items": [
+          {
+            "quote": "Personal training met Corné van Optimize Coaching is zeker aan te bevelen. Met hem ga je altijd een stap verder in je eigen uitdaging. Hij stimuleert je op een prettige manier om je doelstellingen te halen! Energiek en goed voor lichaam en geest met goed aandacht ook voor voeding en trainings oefeningen.",
+            "highlight": "Met hem ga je altijd een stap verder",
+            "author": "de Vries"
+          },
+          {
+            "quote": "Bedankt Corne voor de trainingen en het voedingsschema! Sinds ik op de juiste manier train en dit voedingsschema aanhoud voel ik me mentaal en fysiek een stuk fitter. Ik kan dit iedereen aanraden die niet weer wat en hoe ze moeten eten/trainen! Door de online coaching heb ik ook geen last gehad van de lockdown, ideaal!",
+            "highlight": "",
+            "author": "I K"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "ctaBanner",
+      "value": {
+        "heading": "Train mee\nin Tiel of\nRosmalen",
+        "subtitle": "Vertel ons wat je wilt bereiken en waar je wilt trainen. Dan plannen we een intake.",
+        "primaryCtaText": "Plan je intake",
+        "primaryCtaLink": "/contact/"
+      }
+    }
+  ]
+}

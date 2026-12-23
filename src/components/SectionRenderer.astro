@@ -1,11 +1,14 @@
 ---
 import HeroSection from './sections/HeroSection.astro';
 import ServicesSection from './sections/ServicesSection.astro';
+import PackagesSection from './sections/PackagesSection.astro';
+import PrinciplesSection from './sections/PrinciplesSection.astro';
 import FeaturesSection from './sections/FeaturesSection.astro';
-import StatsSection from './sections/StatsSection.astro';
-import CaseStudiesSection from './sections/CaseStudiesSection.astro';
-import TestimonialsSection from './sections/TestimonialsSection.astro';
-import PricingSection from './sections/PricingSection.astro';
+import ResultsSection from './sections/ResultsSection.astro';
+import ReviewsSection from './sections/ReviewsSection.astro';
+import CoachSection from './sections/CoachSection.astro';
+import GallerySection from './sections/GallerySection.astro';
+import ContactSection from './sections/ContactSection.astro';
 import CtaSection from './sections/CtaSection.astro';
 import RichTextSection from './sections/RichTextSection.astro';
 
@@ -17,16 +20,19 @@ interface Props {
   index?: number;
 }
 
-const { section, index } = Astro.props;
+const { section } = Astro.props;
 
 const knownSections = [
   'hero',
   'services',
+  'packages',
+  'principles',
   'features',
-  'stats',
-  'caseStudies',
-  'testimonials',
-  'pricing',
+  'results',
+  'reviews',
+  'coach',
+  'gallery',
+  'contact',
   'ctaBanner',
   'richText',
 ];
@@ -36,11 +42,14 @@ const isUnknown = !knownSections.includes(section.discriminant);
 
 {section.discriminant === 'hero' && <HeroSection {...section.value} />}
 {section.discriminant === 'services' && <ServicesSection {...section.value} />}
+{section.discriminant === 'packages' && <PackagesSection {...section.value} />}
+{section.discriminant === 'principles' && <PrinciplesSection {...section.value} />}
 {section.discriminant === 'features' && <FeaturesSection {...section.value} />}
-{section.discriminant === 'stats' && <StatsSection {...section.value} />}
-{section.discriminant === 'caseStudies' && <CaseStudiesSection {...section.value} />}
-{section.discriminant === 'testimonials' && <TestimonialsSection {...section.value} />}
-{section.discriminant === 'pricing' && <PricingSection {...section.value} />}
+{section.discriminant === 'results' && <ResultsSection {...section.value} />}
+{section.discriminant === 'reviews' && <ReviewsSection {...section.value} />}
+{section.discriminant === 'coach' && <CoachSection {...section.value} />}
+{section.discriminant === 'gallery' && <GallerySection {...section.value} />}
+{section.discriminant === 'contact' && <ContactSection {...section.value} />}
 {section.discriminant === 'ctaBanner' && <CtaSection {...section.value} />}
 {section.discriminant === 'richText' && <RichTextSection {...section.value} />}
 

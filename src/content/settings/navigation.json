@@ -1,29 +1,53 @@
 {
   "links": [
     {
-      "label": "Services",
-      "href": "/#services"
+      "label": "Online coaching",
+      "href": "/online-coaching/"
     },
     {
-      "label": "Work",
-      "href": "/#work"
+      "label": "Personal training",
+      "href": "/personal-training/"
     },
     {
-      "label": "Blog",
-      "href": "/blog/"
+      "label": "Voeding",
+      "href": "/voeding/"
     },
     {
-      "label": "Pricing",
-      "href": "/#pricing"
-    },
-    {
-      "label": "Contact",
-      "href": "/#contact"
+      "label": "Over ons",
+      "href": "/over-ons/"
     }
   ],
   "ctaButton": {
-    "label": "Start a Project",
-    "href": "/#contact"
+    "label": "Plan je intake",
+    "href": "/contact/"
   },
-  "footerNotice": "© 2026 Standard Agency Framework. Built for speed and craftsmanship."
+  "footerLinks": [
+    {
+      "label": "Online coaching",
+      "href": "/online-coaching/"
+    },
+    {
+      "label": "Personal training",
+      "href": "/personal-training/"
+    },
+    {
+      "label": "Voeding",
+      "href": "/voeding/"
+    },
+    {
+      "label": "Over ons",
+      "href": "/over-ons/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "legalLinks": [
+    {
+      "label": "Privacyverklaring",
+      "href": "/privacy-policy/"
+    }
+  ],
+  "footerNotice": ""
 }

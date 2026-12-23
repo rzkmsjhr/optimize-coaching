@@ -1,0 +1,32 @@
+---
+/**
+ * Section: before-and-after photos in one row of equal height. Nothing is cropped: each
+ * photo keeps its own proportions, so its width follows from its aspect ratio.
+ */
+import Section from '../atoms/Section.astro';
+import Photo from '../atoms/Photo.astro';
+import SectionIntro from '../molecules/SectionIntro.astro';
+import { getPhoto } from '../../lib/photos';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  items?: Array<{ photo?: string | null }>;
+}
+
+const { heading, description, items = [] } = Astro.props;
+const photos = (await Promise.all(items.map((i) => getPhoto(i.photo)))).filter((p) => p !== null);
+---
+
+{photos.length > 0 && (
+  <Section tone="inverse" spacing="lg">
+    <SectionIntro heading={heading} description={description} tone="inverse" />
+    <ul class="mt-10 flex flex-col gap-4 md:flex-row lg:mt-14">
+      {photos.map((photo) => (
+        <li class="min-w-0" style={`flex: ${(photo.src.width / photo.src.height).toFixed(3)} 1 0%`}>
+          <Photo photo={photo} sizes="(min-width: 768px) 34vw, 100vw" class="h-auto w-full" />
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

@@ -1,0 +1,16 @@
+---
+/** Molecule: the phone number and e-mail address as large tap targets, in the surrounding text color. */
+interface Props {
+  phone?: string;
+  email?: string;
+  class?: string;
+}
+
+const { phone, email, class: className } = Astro.props;
+const link = 'inline-flex min-h-11 items-center text-lg font-bold underline decoration-2 underline-offset-4 hover:decoration-4 lg:text-xl';
+---
+
+<ul class={className}>
+  {phone && <li><a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class={link}>{phone}</a></li>}
+  {email && <li><a href={`mailto:${email}`} class={link}>{email}</a></li>}
+</ul>

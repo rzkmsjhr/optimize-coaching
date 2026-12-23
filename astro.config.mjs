@@ -50,6 +50,8 @@ const cmsGateRoute = () => ({
 });
 
 // Content pages built from src/content/pages/*.json and src/content/posts/*.mdoc.
+// The blog is switched off for this site: src/pages/_blog starts with an underscore, so Astro
+// skips it. Rename it to src/pages/blog to turn it on (docs/BLOG.md).
 const CONTENT_ROUTES = new Set([
   'src/pages/index.astro',
   'src/pages/[...slug].astro',

@@ -19,6 +19,7 @@
  * request would still carry the original names. The integration checks this and
  * skips itself otherwise (e.g. staging builds with ENABLE_AI_COPILOT=true).
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,16 +161,26 @@ export default function obfuscateClasses(opts: ObfuscateClassesOptions): AstroIn
         const rewriteCss = (text: string, file: string) => transformCssPostcss(text, file, map, { sourcemap: false }).transformed;
         let before = 0;
         let after = 0;
+        // The new names are random per build, but the file name's hash dates from before the
+        // rename. Without a version of its own, a returning visitor's cached CSS would be
+        // paired with new HTML and the page would show unstyled.
+        const versioned = new Map<string, string>();
         for (const [file, text] of css) {
           const next = rewriteCss(text, file);
+          const url = '/' + path.relative(clientDir, file).split(path.sep).join('/');
+          versioned.set(url, `${url}?v=${createHash('sha256').update(next).digest('hex').slice(0, 8)}`);
           before += text.length;
           after += next.length;
           fs.writeFileSync(file, next);
         }
+        const versionCss = (markup: string) => {
+          for (const [url, next] of versioned) markup = markup.replaceAll(`${url}"`, `${next}"`);
+          return markup;
+        };
         for (const [file, page] of html) {
           const next = eachPart(
             page,
-            (markup) => transformHtml(markup, file, map, { sourcemap: false }).transformed,
+            (markup) => versionCss(transformHtml(markup, file, map, { sourcemap: false }).transformed),
             (style) => rewriteCss(style, file),
             () => {},
           );

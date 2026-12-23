@@ -1,25 +1,26 @@
 ---
+/** Section: plain long-form text (privacy statement): blocks of a heading and paragraphs. */
 import Section from '../atoms/Section.astro';
 import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
 
 interface Props {
   title?: string;
   body?: string;
-  layoutWidth?: 'prose' | 'wide' | 'full';
+  items?: Array<{ title?: string; body?: string }>;
 }
 
-const {
-  title,
-  body = '',
-  layoutWidth = 'prose',
-} = Astro.props;
-
-const width = layoutWidth === 'wide' ? 'wide' : layoutWidth === 'full' ? 'page' : 'prose';
+const { title, body, items = [] } = Astro.props;
+const blocks = [{ title, body }, ...items].filter((b) => b.title || b.body);
 ---
 
-<Section spacing="md" width={width}>
-  {title && <Heading size="lg" class="mb-6">{title}</Heading>}
-  <div class="text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line">
-    {body}
+<Section spacing="lg" divider={false}>
+  <div class="max-w-3xl space-y-12">
+    {blocks.map((block) => (
+      <div>
+        {block.title && <Heading size="sm" class="mb-4">{block.title}</Heading>}
+        {block.body && <Text tone="default" class="whitespace-pre-line wrap-break-word">{block.body}</Text>}
+      </div>
+    ))}
   </div>
 </Section>

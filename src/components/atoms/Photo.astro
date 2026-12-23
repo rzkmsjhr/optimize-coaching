@@ -1,0 +1,42 @@
+---
+/**
+ * Atom: a photo from the Keystatic collection (resolve the slug with getPhoto() first).
+ *
+ * Tones: mono (default) turns every photo grey, so studio shots and phone snapshots look
+ * like one series and the brand blue stays the only color. `color` is for product images.
+ * A cropped photo keeps the focus point set in the CMS in view.
+ * `priority` is for the hero only: it loads first and is never lazy.
+ */
+import { Image } from 'astro:assets';
+import type { ResolvedPhoto } from '../../lib/photos';
+import { cn, cva, type VariantProps } from '../../lib/cn';
+
+export const photoVariants = cva('object-cover', {
+  variants: { tone: { mono: 'grayscale contrast-110', color: '' } },
+  defaultVariants: { tone: 'mono' },
+});
+
+interface Props extends VariantProps<typeof photoVariants> {
+  photo: ResolvedPhoto;
+  /** The `sizes` attribute: how wide the photo is shown per breakpoint. */
+  sizes: string;
+  priority?: boolean;
+  /** Pass "" when the text next to the photo already says what it shows. */
+  alt?: string;
+  class?: string;
+}
+
+const { photo, sizes, priority = false, alt, tone, class: className } = Astro.props;
+const widths = [320, 480, 640, 960, 1280, 1920].filter((w) => w < photo.src.width);
+---
+
+<Image
+  src={photo.src}
+  alt={alt ?? photo.alt}
+  widths={[...widths, Math.min(photo.src.width, 2000)]}
+  sizes={sizes}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  style={`object-position: 50% ${photo.focus}%`}
+  class={cn(photoVariants({ tone }), className)}
+/>

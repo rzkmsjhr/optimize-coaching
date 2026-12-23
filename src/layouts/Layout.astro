@@ -16,10 +16,10 @@ interface Props extends Partial<SeoProps> {
 }
 
 const {
-  title = 'Standard Agency Framework | Astro + Keystatic',
-  description = 'Production-ready agency standardization framework built with Astro, Keystatic CMS, Tailwind CSS, and Gemini AI Copilot.',
+  title = 'Optimize Coaching | Personal training en online coaching',
+  description = 'Personal training in Tiel en Rosmalen en online coaching, met of zonder voedingsschema.',
   pageSlug,
-  language = 'en',
+  language = 'nl',
   ...seo
 } = Astro.props;
 
@@ -27,12 +27,14 @@ const showAi = isAiCopilotEnabled() && !!pageSlug;
 ---
 
 <!doctype html>
-<html lang={language} class="scroll-smooth">
+<html lang={language}>
   <head>
     <meta charset="UTF-8" />
     <Analytics />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0c0d" />
     <meta name="generator" content={Astro.generator} />
     <SeoHead title={title} description={description} language={language} {...seo} />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -42,13 +44,19 @@ const showAi = isAiCopilotEnabled() && !!pageSlug;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="min-h-screen flex flex-col">
+    <a
+      href="#inhoud"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-neutral-950"
+    >
+      Naar de inhoud
+    </a>
     <Header />
-    <main class="flex-grow">
+    <main id="inhoud" class="flex-grow">
       <slot />
     </main>
     <Footer />

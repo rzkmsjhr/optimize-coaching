@@ -1,5 +1,8 @@
 # build output
 dist/
+# Cloudflare local files
+.wrangler/
+.dev.vars*
 # generated types
 .astro/
 

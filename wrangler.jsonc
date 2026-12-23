@@ -1,0 +1,16 @@
+// Cloudflare Workers, static files only: there is no Worker script. Guide: docs/CLOUDFLARE.md
+{
+  "name": "optimize-coaching",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    // Made by `npm run build:cloudflare`
+    "directory": "./dist/client",
+    "not_found_handling": "404-page"
+  },
+  // Test address: optimize-coaching.<account>.workers.dev (hidden from Google by _headers)
+  "workers_dev": true,
+  "preview_urls": true,
+  // At launch, after the email steps in the guide:
+  // "routes": [{ "pattern": "optimize-coaching.nl", "custom_domain": true }],
+  "send_metrics": false
+}

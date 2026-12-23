@@ -1,9 +1,12 @@
 ---
+/**
+ * Organism: the site header. Below `lg` the links move into a full-screen menu, a native
+ * modal <dialog>: the browser handles Escape, the focus trap and returning focus.
+ */
 import { getNavigation, getSiteSettings } from '../../lib/keystatic';
 import { isAiCopilotEnabled } from '../../lib/ai/env';
 import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
 import Button from '../atoms/Button.astro';
-import StatusDot from '../atoms/StatusDot.astro';
 import Container from '../atoms/Container.astro';
 import Brand from '../molecules/Brand.astro';
 
@@ -13,54 +16,78 @@ const siteSettings = await getSiteSettings();
 const showCmsBadge = isAiCopilotEnabled() && cmsMode() !== 'disabled';
 const cmsHref = cmsEntryPath();
 
-const agencyName = siteSettings?.agencyName || 'Standard Agency';
-const navLinks = navigation?.links || [
-  { label: 'Services', href: '/#services' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'Contact', href: '/#contact' },
-];
-
-const ctaButton = navigation?.ctaButton || {
-  label: 'Start Project',
-  href: '/#contact',
-};
+const name = siteSettings?.agencyName || 'Optimize Coaching';
+const links = navigation?.links ?? [];
+const cta = navigation?.ctaButton;
+const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
+const current = (href: string) => (normalize(href) === normalize(Astro.url.pathname) ? ('page' as const) : undefined);
 ---
 
-<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
+<header class="sticky top-0 z-40 border-b border-neutral-800 bg-neutral-950 text-white">
   <Container>
-    <div class="flex items-center justify-between h-16 sm:h-20">
-      <div class="flex items-center gap-8">
-        <Brand name={agencyName} href="/" />
+    <div class="flex h-18 items-center justify-between gap-6 lg:h-20">
+      <Brand name={name} href="/" />
 
-        <nav aria-label="Main" class="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      <nav aria-label="Hoofdmenu" class="hidden h-full items-stretch gap-8 lg:flex">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={current(link.href)}
+            class="flex items-center border-y-4 border-transparent font-bold text-neutral-200 hover:text-white hover:underline hover:decoration-2 hover:underline-offset-8 aria-[current=page]:border-b-brand-600 aria-[current=page]:text-white"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
       <div class="flex items-center gap-3">
         {showCmsBadge && (
-          <a
-            href={cmsHref}
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-semibold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 border border-neutral-300 transition-colors"
-            title="Open Keystatic Visual CMS"
-          >
-            <StatusDot size="sm" />
-            Keystatic CMS
-          </a>
+          <Button href={cmsHref} variant="inverse-muted" size="sm" class="hidden sm:inline-flex">CMS</Button>
         )}
-
-        <Button href={ctaButton.href} size="sm" class="hidden sm:inline-flex">
-          {ctaButton.label}
-        </Button>
+        {cta?.label && cta.href && <Button href={cta.href} variant="brand" size="sm" class="hidden lg:inline-flex">{cta.label}</Button>}
+        <Button data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" variant="inverse-muted" size="sm" class="lg:hidden">Menu</Button>
       </div>
     </div>
   </Container>
 </header>
+
+<dialog id="menu" data-menu aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto bg-neutral-950 text-white open:flex">
+  <Container class="flex h-18 shrink-0 items-center justify-between border-b border-neutral-800">
+    <Brand name={name} href="/" />
+    <Button data-menu-close variant="inverse-muted" size="sm" autofocus>Sluiten</Button>
+  </Container>
+  <Container class="flex grow flex-col justify-between gap-10 py-8">
+    <nav aria-label="Mobiel menu">
+      <ul>
+        {links.map((link) => (
+          <li class="border-b border-neutral-800">
+            <a
+              href={link.href}
+              aria-current={current(link.href)}
+              class="block py-4 font-display text-5xl font-black uppercase leading-none aria-[current=page]:underline aria-[current=page]:decoration-brand-600 aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {cta?.label && cta.href && <Button href={cta.href} variant="brand" block>{cta.label}</Button>}
+  </Container>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const opener = document.querySelector('[data-menu-open]');
+  opener?.addEventListener('click', () => {
+    menu?.showModal();
+    opener.setAttribute('aria-expanded', 'true');
+  });
+  // Fires for every way of closing: the button, a link and Escape.
+  menu?.addEventListener('close', () => opener?.setAttribute('aria-expanded', 'false'));
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => menu?.close());
+  // A link to a section of the page that is already open doesn't load a page, so close the menu.
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.close()));
+  // Rotating a tablet to the wide layout hides the menu button, so the menu closes with it.
+  matchMedia('(width >= 64rem)').addEventListener('change', (e) => e.matches && menu?.close());
+</script>

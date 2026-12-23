@@ -1,50 +1,40 @@
 {
-  "title": "Standard Agency — Digital Systems & Product Engineering",
-  "description": "Production-grade web architecture, design systems, and modular Keystatic CMS solutions engineered for ambitious teams.",
+  "title": "Personal training en online coaching | Optimize Coaching",
+  "description": "Personal training in Tiel en Rosmalen of online coaching waar je ook traint. Kies een pakket met of zonder voedingsschema bij Optimize Coaching.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
   "sections": [
     {
       "discriminant": "hero",
       "value": {
-        "kicker": "Digital Product Studio",
-        "title": "Crafting resilient digital platforms for ambitious teams",
-        "highlightWord": "with precision & speed.",
-        "subtitle": "We engineer high-performance web architecture, custom design systems, and Git-backed Keystatic CMS workflows with zero bloated dependencies.",
-        "layout": "split-right",
-        "badgeText": "Agency Standard v1.0",
-        "primaryCtaText": "Start a Project",
-        "primaryCtaLink": "#contact",
-        "secondaryCtaText": "View Client Work",
-        "secondaryCtaLink": "#work",
-        "featuredMetricNumber": "99.8%",
-        "featuredMetricLabel": "On-time delivery and Core Web Vitals score"
-      }
-    },
-    {
-      "discriminant": "stats",
-      "value": {
-        "heading": "Engineered for speed, built for reliability",
-        "subtitle": "Every framework decision is measured against real performance benchmarks.",
-        "layout": "dark",
-        "items": [
+        "title": "Een coach\ndie met je\nmeedenkt",
+        "subtitle": "Personal training in Tiel en Rosmalen, of online coaching waar je ook traint. Met of zonder voedingsschema, afgestemd op jouw doel, niveau en week.",
+        "layout": "full",
+        "photo": "corne-gym",
+        "primaryCtaText": "Bekijk de pakketten",
+        "primaryCtaLink": "#pakketten",
+        "secondaryCtaText": "Plan je intake",
+        "secondaryCtaLink": "/contact/",
+        "facts": [
           {
-            "value": "< 0.6s",
-            "label": "Largest Contentful Paint",
-            "detail": "Measured on real mobile devices"
+            "label": "Online coaching",
+            "value": "Vanaf €79,99 per maand"
           },
           {
-            "value": "0",
-            "label": "External Database Overhead",
-            "detail": "Git-backed Keystatic architecture"
+            "label": "Personal training",
+            "value": "Vanaf €129,99 per maand"
           },
           {
-            "value": "100%",
-            "label": "Type Safety",
-            "detail": "End-to-end TypeScript integration"
+            "label": "Trainen in Tiel",
+            "value": "IZI Fitness"
           },
           {
-            "value": "14 Days",
-            "label": "Standard Sprint Turnaround",
-            "detail": "From architecture spec to production"
+            "label": "Trainen in Rosmalen",
+            "value": "Basic-Fit"
           }
         ]
       }
@@ -52,141 +42,206 @@
     {
       "discriminant": "services",
       "value": {
-        "tagline": "Core Offerings",
-        "heading": "Specialized web engineering for scaling businesses",
-        "description": "We replace complex legacy CMS monoliths with lightweight, high-converting Astro and Keystatic architectures.",
-        "layout": "grid-3",
+        "heading": "Online of\nin de sportschool",
+        "description": "Je kiest hoe je begeleid wilt worden. Bij allebei begint het met een intake over je doel, je niveau en je week.",
         "items": [
           {
-            "title": "Astro & Static Architecture",
-            "summary": "Lightweight, ultra-fast sites with island hydration, partial prerendering, and optimal SEO scoring.",
-            "tag": "Core Web",
-            "deliverables": "Astro 7, Island hydration, 100/100 Lighthouse target"
+            "title": "Online\ncoaching",
+            "summary": "Een schema op maat met uitleg bij elke oefening. Je traint waar en wanneer het jou uitkomt.",
+            "price": "Vanaf €79,99 per maand",
+            "photo": "corne-cable",
+            "ctaText": "Over online coaching",
+            "ctaLink": "/online-coaching/"
           },
           {
-            "title": "Keystatic CMS Standardization",
-            "summary": "Structured block-based content management that lives directly inside your Git repository without DB overhead.",
-            "tag": "Content Ops",
-            "deliverables": "Custom Keystatic schema, visual block builder, GitHub sync"
-          },
-          {
-            "title": "Gemini AI Copilot Automation",
-            "summary": "AI workflows that allow your marketing team to prompt layout adjustments, new pages, and content updates safely.",
-            "tag": "AI Workflows",
-            "deliverables": "Google Gemini 2.5 SDK, CLI assistant, prompt API endpoint"
+            "title": "Personal\ntraining",
+            "summary": "Een coach naast je bij IZI Fitness in Tiel of Basic-Fit in Rosmalen, die op je techniek let.",
+            "price": "Vanaf €129,99 per maand",
+            "photo": "coach-bankdrukken",
+            "ctaText": "Over personal training",
+            "ctaLink": "/personal-training/"
           }
         ]
       }
     },
     {
-      "discriminant": "caseStudies",
+      "discriminant": "packages",
       "value": {
-        "tagline": "Proven Delivery",
-        "heading": "Selected client outcomes",
-        "subtitle": "Tangible business results delivered through standardized web architecture.",
+        "heading": "Vier pakketten,\nmet of zonder\nvoedingsschema",
+        "description": "Kies eerst of je ook hulp wilt met je voeding. Daarna kies je tussen online en personal training.",
+        "withoutText": "Je krijgt training op maat en eet zoals je dat zelf wilt.",
+        "withText": "Je krijgt training op maat en een voedingsschema dat je coach voor je instelt.",
         "items": [
           {
-            "client": "Veloce Fleet Logistics",
-            "title": "Global fleet telemetry portal and client tracking interface",
-            "category": "Web Application",
-            "outcome": "Reduced dispatch latency by 44% with zero downtime across 12 countries",
-            "link": "#"
+            "name": "Online Coaching",
+            "mealPlan": false,
+            "pricePrefix": "Vanaf",
+            "price": "€79,99",
+            "priceSuffix": "per maand",
+            "description": "Je traint zelf, met een schema dat voor jou is gemaakt.",
+            "featuresList": "Gratis intake\nTrainingsschema op jouw doel, niveau en weekplanning\nRekening met blessures en de apparatuur die je hebt\nDuidelijke uitleg bij elke oefening",
+            "ctaText": "Kies Online Coaching",
+            "ctaLink": "/contact/?pakket=online-coaching"
           },
           {
-            "client": "Nordic FinTech Group",
-            "title": "Institutional compliance portal and multi-region marketing hub",
-            "category": "Financial Infrastructure",
-            "outcome": "Migrated from monolithic WordPress to Astro, cutting page weight by 82%",
-            "link": "#"
+            "name": "Personal Training",
+            "mealPlan": false,
+            "pricePrefix": "Vanaf",
+            "price": "€129,99",
+            "priceSuffix": "per maand",
+            "description": "Je traint samen met je coach. Hoe vaak, dat spreken we af.",
+            "featuresList": "Persoonlijk trainingsprogramma\nDigitaal logboek\nAnalyse van je techniek via video\n7 dagen per week ondersteuning, reactie binnen 48 uur",
+            "ctaText": "Kies Personal Training",
+            "ctaLink": "/contact/?pakket=personal-training"
           },
           {
-            "client": "Kroma Private Equity",
-            "title": "Portfolio performance analytics and real-time reporting dashboard",
-            "category": "Design System",
-            "outcome": "Adopted by 12 portfolio companies in under 90 days with uniform brand parity",
-            "link": "#"
+            "name": "Online Coaching Premium",
+            "mealPlan": true,
+            "pricePrefix": "",
+            "price": "€149,99",
+            "priceSuffix": "per maand",
+            "description": "Online begeleiding op training en voeding, met twee keer per maand een personal training.",
+            "featuresList": "2 personal trainingen per maand\nVoedingsschema met keuze uit ruim 1500 recepten\nVoedingsapp VYTAL\nElke week een check-in\nPersoonlijk trainingsprogramma, logboek en videoanalyse\n24/7 ondersteuning, reactie binnen 24 uur",
+            "ctaText": "Kies Premium",
+            "ctaLink": "/contact/?pakket=online-coaching-premium"
           },
           {
-            "client": "Aether Health Systems",
-            "title": "Secure patient portal and provider communication engine",
-            "category": "Healthcare IT",
-            "outcome": "Accelerated load times by 65% while maintaining strict HIPAA compliance protocols",
-            "link": "#"
+            "name": "All-in Coaching",
+            "mealPlan": true,
+            "pricePrefix": "",
+            "price": "Op aanvraag",
+            "priceSuffix": "",
+            "description": "Personal training en online coaching samen, met je voeding erbij.",
+            "featuresList": "Personal training, hoe vaak spreken we af\nVoedingsschema met keuze uit ruim 1500 recepten\nBegeleiding op calorieën en macronutriënten\nVoedingsapp VYTAL inbegrepen\nTrainingsprogramma met elke week nieuwe doelen\nElke week contact en een check-in\n24/7 ondersteuning, reactie binnen 24 uur",
+            "ctaText": "Vraag de prijs aan",
+            "ctaLink": "/contact/?pakket=all-in-coaching"
+          }
+        ],
+        "extrasHeading": "Los erbij",
+        "extras": [
+          {
+            "title": "Losse personal training",
+            "detail": "Bij een pakket. Met Online Coaching Premium krijg je 10% korting.",
+            "price": "€45 per sessie"
+          },
+          {
+            "title": "4 trainingen",
+            "detail": "Personal training, bij een pakket",
+            "price": "€169,99"
+          },
+          {
+            "title": "8 trainingen",
+            "detail": "Personal training, bij een pakket",
+            "price": "€319,99"
+          },
+          {
+            "title": "Voedingsapp VYTAL",
+            "detail": "Of €95 per jaar. Inbegrepen bij Premium en All-in.",
+            "price": "€9,99 per maand"
+          },
+          {
+            "title": "Los trainingsschema",
+            "detail": "Inclusief gratis intake",
+            "price": "€55"
+          },
+          {
+            "title": "Los voedingsschema",
+            "detail": "Inclusief intake en meting van je vetpercentage",
+            "price": "€50"
+          }
+        ],
+        "note": "Een traject duurt een half jaar, een jaar of anderhalf jaar. Dat bespreken we in de intake."
+      }
+    },
+    {
+      "discriminant": "principles",
+      "value": {
+        "heading": "Zo werken\nwe samen",
+        "description": "",
+        "items": [
+          {
+            "title": "Persoonlijk en direct",
+            "description": "Je programma is afgestemd op jouw doelen, behoeften en ambities.",
+            "photo": "corne-en-klant"
+          },
+          {
+            "title": "Onderbouwd met wetenschap",
+            "description": "We werken evidence-based, bij je training en bij je voeding.",
+            "photo": "corne-lat-pulldown"
+          },
+          {
+            "title": "Altijd bereikbaar",
+            "description": "Je hebt altijd en overal toegang tot je coach.",
+            "photo": "coach-en-klant"
+          },
+          {
+            "title": "Gericht op duurzaamheid",
+            "description": "Je krijgt wat je nodig hebt om resultaat te halen en daarna vast te houden.",
+            "photo": "triceps-pushdown"
           }
         ]
       }
     },
     {
-      "discriminant": "testimonials",
+      "discriminant": "reviews",
       "value": {
-        "tagline": "Client Trust",
-        "heading": "What engineering and product leaders say",
+        "heading": "Klanten over hun coaching",
         "items": [
           {
-            "quote": "Standard Agency delivered our entire marketing platform and Keystatic CMS in two sprints. Our content editors publish daily without touching Git or contacting an engineer.",
-            "author": "Elena Rostova",
-            "role": "VP of Product",
-            "company": "Veloce Logistics"
+            "quote": "In m'n beste shape tot nu toe! Vele schema's geprobeerd en 3 verschillende personal trainers gehad. Toen naar Optimize Coaching gegaan voor Online Coaching en hun leerde mij hoe ik ook wel eens wat lekkers kan eten zonder dat het ten kost gaat van mijn vooruitgang. Super dankbaar!",
+            "highlight": "In m'n beste shape tot nu toe!",
+            "author": "Joost van der Plaat"
           },
           {
-            "quote": "The cleanest TypeScript and Astro codebase we have seen from an external partner. The Gemini prompt tools made post-launch copy and layout iteration almost instantaneous.",
-            "author": "Marcus Lindqvist",
-            "role": "Chief Technology Officer",
-            "company": "Nordic FinTech"
+            "quote": "Bedankt Corne voor de trainingen en het voedingsschema! Sinds ik op de juiste manier train en dit voedingsschema aanhoud voel ik me mentaal en fysiek een stuk fitter. Ik kan dit iedereen aanraden die niet weer wat en hoe ze moeten eten/trainen! Door de online coaching heb ik ook geen last gehad van de lockdown, ideaal!",
+            "highlight": "",
+            "author": "I K"
+          },
+          {
+            "quote": "Personal training met Corné van Optimize Coaching is zeker aan te bevelen. Met hem ga je altijd een stap verder in je eigen uitdaging. Hij stimuleert je op een prettige manier om je doelstellingen te halen! Energiek en goed voor lichaam en geest met goed aandacht ook voor voeding en trainings oefeningen.",
+            "highlight": "",
+            "author": "de Vries"
           }
         ]
       }
     },
     {
-      "discriminant": "pricing",
+      "discriminant": "results",
       "value": {
-        "tagline": "Predictable Engagements",
-        "heading": "Transparent scopes with zero surprise hourly fees",
-        "subtitle": "Choose between focused two-week sprints, full-scale platform engineering, or inline micro-scopes.",
+        "heading": "Resultaten\nvan klanten",
+        "description": "Voor en na een traject bij Optimize Coaching. Resultaten verschillen per persoon.",
         "items": [
           {
-            "name": "Sprint Framework",
-            "price": "$6,500",
-            "period": "/ two-week sprint",
-            "description": "Fast-track marketing site launch, landing page system, and Keystatic CMS setup.",
-            "isPopular": false,
-            "featuresList": "Full Astro 7 architecture\nCustom Keystatic block builder\nGemini copilot integration\nCore Web Vitals guarantee\n2-week turnaround",
-            "ctaLabel": "Book a Sprint",
-            "ctaLink": "#contact"
+            "photo": "resultaat-1"
           },
           {
-            "name": "Full Platform Build",
-            "price": "$18,000",
-            "period": "/ fixed engagement",
-            "description": "Comprehensive digital platform with bespoke UI design system, content modeling, and AI workflows.",
-            "isPopular": true,
-            "featuresList": "Dedicated lead engineer & designer\nComplete bespoke UI & layout system\nAdvanced Keystatic workflows\nCustom Gemini AI prompt workflows\n30-day post-launch warranty",
-            "ctaLabel": "Start Platform Engagement",
-            "ctaLink": "#contact"
+            "photo": "resultaat-2"
           },
           {
-            "name": "Enterprise Retainer",
-            "price": "$12,000",
-            "period": "/ month",
-            "description": "Ongoing dedicated engineering team for continuous architecture iteration, security, and scaling.",
-            "isPopular": false,
-            "featuresList": "Dedicated engineering squad\nPriority 4-hour SLA response\nContinuous performance audits\nAdvanced multi-region edge deployment\nCustom AI copilot training",
-            "ctaLabel": "Secure Retainer",
-            "ctaLink": "#contact"
+            "photo": "resultaat-3"
           }
         ]
+      }
+    },
+    {
+      "discriminant": "coach",
+      "value": {
+        "heading": "Corné\nLindeboom",
+        "body": "Corné helpt je spiermassa op te bouwen, vet te verliezen en in je beste shape te komen.\n\nHij werkt evidence-based: wat hij adviseert over training en voeding, is onderbouwd met onderzoek.",
+        "photo": "corne-portret",
+        "factsHeading": "Certificaten",
+        "factsList": "Sport en Voeding\nFitvak\nHenselmans PT",
+        "ctaText": "Maak kennis met het team",
+        "ctaLink": "/over-ons/"
       }
     },
     {
       "discriminant": "ctaBanner",
       "value": {
-        "heading": "Wawan ganteng punya mazada 2",
-        "subtitle": "Get in touch with our engineering team for an architecture walkthrough, or launch the Keystatic Admin to start editing content right now.",
-        "primaryCtaText": "Schedule Technical Review",
-        "primaryCtaLink": "#contact",
-        "secondaryCtaText": "Explore Keystatic Admin",
-        "secondaryCtaLink": "/keystatic",
-        "position": "dark-panel"
+        "heading": "Klaar om\nte starten?",
+        "subtitle": "Vertel ons wat je wilt bereiken. In de intake kijken we welk pakket daarbij past.",
+        "primaryCtaText": "Plan je intake",
+        "primaryCtaLink": "/contact/"
       }
     }
   ]

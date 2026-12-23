@@ -1,0 +1,104 @@
+{
+  "title": "Over Corné en het team | Optimize Coaching",
+  "description": "Maak kennis met Corné Lindeboom en het team van Optimize Coaching. We coachen online en bij IZI Fitness in Tiel en Basic-Fit in Rosmalen.",
+  "seo": {
+    "schemaType": "AboutPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "title": "Het team\nachter je\ntraining",
+        "subtitle": "We helpen mensen hun maximale potentie te bereiken, online en in de sportschool in Tiel en Rosmalen.",
+        "layout": "compact",
+        "photo": "corne-lat-pulldown",
+        "primaryCtaText": "Plan je intake",
+        "primaryCtaLink": "/contact/",
+        "secondaryCtaText": "",
+        "secondaryCtaLink": "",
+        "facts": []
+      }
+    },
+    {
+      "discriminant": "coach",
+      "value": {
+        "heading": "Corné\nLindeboom",
+        "body": "Corné is gespecialiseerd in het opbouwen van spiermassa, vet verliezen en in je beste shape komen. Hij heeft jaren ervaring als coach.\n\nHij werkt evidence-based: wat hij adviseert over training en voeding, is onderbouwd met onderzoek.",
+        "photo": "corne-portret",
+        "factsHeading": "Certificaten",
+        "factsList": "Sport en Voeding\nFitvak\nHenselmans PT",
+        "ctaText": "Bekijk de pakketten",
+        "ctaLink": "/#pakketten"
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "heading": "Wat je van\nons krijgt",
+        "description": "",
+        "tone": "light",
+        "photo": "team",
+        "photoSide": "left",
+        "photoColor": false,
+        "items": [
+          {
+            "title": "Persoonlijk en direct",
+            "description": "Je programma is afgestemd op jouw doelen, behoeften en ambities."
+          },
+          {
+            "title": "Wetenschappelijk onderbouwd",
+            "description": "We werken evidence-based, bij je training en bij je voeding."
+          },
+          {
+            "title": "Altijd bereikbaar",
+            "description": "Je hebt altijd en overal toegang tot je coach."
+          },
+          {
+            "title": "Gericht op duurzaamheid",
+            "description": "Je krijgt wat je nodig hebt om resultaat te halen en daarna vast te houden."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "gallery",
+      "value": {
+        "heading": "Op Instagram",
+        "linkText": "Volg @optimizecoaching",
+        "linkUrl": "https://www.instagram.com/optimizecoaching/",
+        "items": [
+          {
+            "photo": "corne-en-klant"
+          },
+          {
+            "photo": "posing-coaching"
+          },
+          {
+            "photo": "corne-buiten"
+          },
+          {
+            "photo": "coach-en-klant"
+          },
+          {
+            "photo": "coaches-kabelstation"
+          },
+          {
+            "photo": "team"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "ctaBanner",
+      "value": {
+        "heading": "Klaar om\nte starten?",
+        "subtitle": "Vertel ons wat je wilt bereiken. In de intake kijken we welk pakket daarbij past.",
+        "primaryCtaText": "Plan je intake",
+        "primaryCtaLink": "/contact/"
+      }
+    }
+  ]
+}

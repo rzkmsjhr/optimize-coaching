@@ -1,77 +1,62 @@
 ---
+/** Organism: the footer: logo and tagline, all pages, and where to find and reach the coaches. */
 import { getNavigation, getSiteSettings } from '../../lib/keystatic';
 import { isAiCopilotEnabled } from '../../lib/ai/env';
 import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
 import Container from '../atoms/Container.astro';
-import Brand from '../molecules/Brand.astro';
+import LogoMark from '../atoms/LogoMark.astro';
+import Text from '../atoms/Text.astro';
+import ContactLinks from '../molecules/ContactLinks.astro';
 
 const navigation = await getNavigation();
+const settings = await getSiteSettings();
 // CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
 const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
-const siteSettings = await getSiteSettings();
 
-const agencyName = siteSettings?.agencyName || 'Standard Agency';
-const tagline = siteSettings?.tagline || 'Digital systems and bespoke product engineering.';
-const contactEmail = siteSettings?.contactEmail || 'hello@standardagency.dev';
-const location = siteSettings?.location || 'San Francisco & Remote';
-const footerNotice =
-  navigation?.footerNotice ||
-  `© ${new Date().getFullYear()} ${agencyName}. Built with Astro, Keystatic & Gemini.`;
+const name = settings?.agencyName || 'Optimize Coaching';
+const links = navigation?.footerLinks ?? [];
+const legal = navigation?.legalLinks ?? [];
+const socialName = (url: string) => (/instagram/.test(url) ? 'Instagram' : /facebook/.test(url) ? 'Facebook' : new URL(url).hostname);
+const socials = (settings?.socialProfiles ?? []).filter((u): u is string => !!u);
+const small = 'inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline';
 ---
 
-<footer class="bg-neutral-900 text-neutral-300 py-16 border-t border-neutral-800">
-  <Container>
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-neutral-800">
-      <div class="md:col-span-6">
-        <div class="mb-4">
-          <Brand name={agencyName} size="sm" tone="inverse" />
-        </div>
-        <p class="text-sm text-neutral-400 max-w-sm leading-relaxed mb-6">
-          {tagline}
-        </p>
-        <div class="space-y-1 text-xs text-neutral-400 font-mono">
-          <p>Location: <span class="text-neutral-300">{location}</span></p>
-          <p>Inquiries: <a href={`mailto:${contactEmail}`} class="text-brand-400 hover:underline">{contactEmail}</a></p>
-        </div>
-      </div>
-
-      <nav aria-label="Footer" class="md:col-span-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 font-bold">Navigation</p>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="/#services" class="hover:text-white transition-colors">Services</a></li>
-          <li><a href="/#work" class="hover:text-white transition-colors">Client Work</a></li>
-          <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
-          <li><a href="/#pricing" class="hover:text-white transition-colors">Pricing & Scope</a></li>
-          <li><a href="/#contact" class="hover:text-white transition-colors">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="md:col-span-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 font-bold">Platform Architecture</p>
-        <ul class="space-y-2 text-xs font-mono text-neutral-400">
-          <li>&bull; Astro 7 Static / SSR</li>
-          <li>&bull; Keystatic Git CMS</li>
-          <li>&bull; Tailwind CSS v4</li>
-          <li>&bull; Google Gemini 2.5 SDK</li>
-          {showCmsLink && (
-            <li class="pt-2">
-              <a href={cmsHref} class="text-success-400 hover:underline font-semibold">
-                &rarr; Open CMS Admin
-              </a>
-            </li>
-          )}
-        </ul>
-      </div>
+<footer class="bg-neutral-950 text-neutral-300">
+  <Container class="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-5">
+      <LogoMark size="xl" />
+      {settings?.tagline && <Text tone="inverse-muted" class="mt-6 max-w-xs">{settings.tagline}</Text>}
     </div>
 
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
-      <p>{footerNotice}</p>
-      <div class="flex items-center gap-4">
-        <span>Git-Backed CMS</span>
-        <span>&bull;</span>
-        <span>Gemini AI Copilot Ready</span>
-      </div>
+    <nav aria-label="Voettekst" class="lg:col-span-4">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="inline-flex min-h-11 items-center font-display text-3xl font-black uppercase leading-none text-white decoration-brand-600 decoration-4 underline-offset-4 hover:underline">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="md:col-span-2 lg:col-span-3">
+      <ContactLinks phone={settings?.contactPhone} email={settings?.contactEmail} class="text-white" />
+      <ul class="mt-5 space-y-1">
+        {(settings?.locations ?? []).map((l) => <li>{l.name}, {l.city}</li>)}
+      </ul>
+      <ul class="mt-4 flex gap-6">
+        {socials.map((url) => <li><a href={url} class={small}>{socialName(url)}</a></li>)}
+      </ul>
     </div>
   </Container>
+
+  <div class="border-t border-neutral-800">
+    <Container class="flex flex-wrap items-center gap-x-8 py-4 text-[0.9375rem]">
+      <p class="py-2">{navigation?.footerNotice || `© ${new Date().getFullYear()} ${name}`}</p>
+      {settings?.kvk && <p class="py-2">KvK {settings.kvk}</p>}
+      {legal.map((link) => <a href={link.href} class={small}>{link.label}</a>)}
+      {showCmsLink && <a href={cmsEntryPath()} class={small}>Open CMS</a>}
+    </Container>
+  </div>
 </footer>

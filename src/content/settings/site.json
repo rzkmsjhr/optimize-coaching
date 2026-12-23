@@ -1,10 +1,24 @@
 {
-  "agencyName": "Standard Agency",
-  "tagline": "Digital systems and bespoke product engineering.",
-  "contactEmail": "hello@standardagency.dev",
-  "contactPhone": "+1 (555) 234-5678",
-  "location": "San Francisco & Remote",
-  "siteDescription": "Standard Agency builds fast, Git-backed marketing sites and web platforms with Astro and Keystatic CMS.",
-  "defaultOgImage": "",
-  "socialProfiles": []
+  "agencyName": "Optimize Coaching",
+  "tagline": "Online coaching en personal training in Tiel en Rosmalen.",
+  "contactEmail": "info@optimize-coaching.nl",
+  "contactPhone": "06 38606216",
+  "location": "Tiel en Rosmalen",
+  "locations": [
+    {
+      "name": "IZI Fitness",
+      "city": "Tiel"
+    },
+    {
+      "name": "Basic-Fit",
+      "city": "Rosmalen"
+    }
+  ],
+  "kvk": "76776573",
+  "siteDescription": "Optimize Coaching biedt online coaching en personal training in Tiel en Rosmalen, met of zonder voedingsschema.",
+  "defaultOgImage": "/og/optimize-coaching.jpg",
+  "socialProfiles": [
+    "https://www.instagram.com/optimizecoaching/",
+    "https://www.facebook.com/Optimizecoachingnl/"
+  ]
 }

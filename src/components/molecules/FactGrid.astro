@@ -1,0 +1,23 @@
+---
+/** Molecule: a full-width row of label/value facts separated by hairlines. Dark surfaces only. */
+import Container from '../atoms/Container.astro';
+
+interface Props {
+  facts: ReadonlyArray<{ label: string; value: string }>;
+}
+
+const { facts } = Astro.props;
+---
+
+<div class="border-y border-neutral-800 bg-neutral-950">
+  <Container>
+    <dl class="grid grid-cols-2 gap-x-6 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-x-0 lg:divide-x lg:divide-neutral-800">
+      {facts.map((fact) => (
+        <div class="border-neutral-800 py-5 nth-[n+3]:border-t lg:px-8 lg:py-7 lg:first:pl-0 lg:last:pr-0 lg:nth-[n+3]:border-t-0">
+          <dt class="text-[0.9375rem] text-neutral-400">{fact.label}</dt>
+          <dd class="mt-1 text-lg font-bold leading-snug text-white">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</div>

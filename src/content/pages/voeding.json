@@ -1,0 +1,115 @@
+{
+  "title": "Voedingsschema op maat | Optimize Coaching",
+  "description": "Een voedingsschema op jouw calorieën en macro's, met keuze uit ruim 1500 recepten in de app VYTAL. Je coach stelt het in en kijkt mee.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "title": "Voeding\nop maat",
+        "subtitle": "Een voedingsschema op jouw calorieën en macro's, met recepten die je zelf kiest en een coach die meekijkt.",
+        "layout": "compact",
+        "photo": "corne-barbell",
+        "primaryCtaText": "Pakketten met voedingsschema",
+        "primaryCtaLink": "#pakketten",
+        "secondaryCtaText": "Stel je vraag",
+        "secondaryCtaLink": "/contact/?pakket=los-voedingsschema",
+        "facts": []
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "heading": "Jouw schema\nin een app",
+        "description": "Je coach stelt je schema in en je ziet elke dag wat er op het menu staat. De voedingsapp VYTAL zit bij Online Coaching Premium en All-in Coaching.",
+        "tone": "light",
+        "photo": "voedingsapp-vytal",
+        "photoSide": "right",
+        "photoColor": true,
+        "items": [
+          {
+            "title": "Uitgerekend voor jou",
+            "description": "Je calorieën en macro's zijn berekend op je lichaam en je doel."
+          },
+          {
+            "title": "Ruim 1500 recepten",
+            "description": "Je kiest wat je lekker vindt. De hoeveelheden kloppen met je schema."
+          },
+          {
+            "title": "Allergieën en intoleranties",
+            "description": "Je schema houdt er rekening mee, net als met je dagindeling."
+          },
+          {
+            "title": "Weekmenu en boodschappenlijst",
+            "description": "Je weet wat je nodig hebt en kunt je boodschappen thuis laten bezorgen."
+          },
+          {
+            "title": "Een coach die meekijkt",
+            "description": "Met richtlijnen en tips, ook voor de dagen dat je iets lekkers wilt eten."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "packages",
+      "value": {
+        "heading": "Pakketten met\nvoedingsschema",
+        "description": "Liever alleen een schema of de app? Dat kan ook los.",
+        "withoutText": "",
+        "withText": "Je krijgt training op maat en een voedingsschema dat je coach voor je instelt.",
+        "items": [
+          {
+            "name": "Online Coaching Premium",
+            "mealPlan": true,
+            "pricePrefix": "",
+            "price": "€149,99",
+            "priceSuffix": "per maand",
+            "description": "Online begeleiding op training en voeding, met twee keer per maand een personal training.",
+            "featuresList": "2 personal trainingen per maand\nVoedingsschema met keuze uit ruim 1500 recepten\nVoedingsapp VYTAL\nElke week een check-in\nPersoonlijk trainingsprogramma, logboek en videoanalyse\n24/7 ondersteuning, reactie binnen 24 uur",
+            "ctaText": "Kies Premium",
+            "ctaLink": "/contact/?pakket=online-coaching-premium"
+          },
+          {
+            "name": "All-in Coaching",
+            "mealPlan": true,
+            "pricePrefix": "",
+            "price": "Op aanvraag",
+            "priceSuffix": "",
+            "description": "Personal training en online coaching samen, met je voeding erbij.",
+            "featuresList": "Personal training, hoe vaak spreken we af\nVoedingsschema met keuze uit ruim 1500 recepten\nBegeleiding op calorieën en macronutriënten\nVoedingsapp VYTAL inbegrepen\nTrainingsprogramma met elke week nieuwe doelen\nElke week contact en een check-in\n24/7 ondersteuning, reactie binnen 24 uur",
+            "ctaText": "Vraag de prijs aan",
+            "ctaLink": "/contact/?pakket=all-in-coaching"
+          }
+        ],
+        "extrasHeading": "Los verkrijgbaar",
+        "extras": [
+          {
+            "title": "Los voedingsschema",
+            "detail": "Inclusief intake en meting van je vetpercentage",
+            "price": "€50"
+          },
+          {
+            "title": "Voedingsapp VYTAL",
+            "detail": "Of €95 per jaar. Inbegrepen bij Premium en All-in.",
+            "price": "€9,99 per maand"
+          }
+        ],
+        "note": "Een traject duurt een half jaar, een jaar of anderhalf jaar. Dat bespreken we in de intake."
+      }
+    },
+    {
+      "discriminant": "ctaBanner",
+      "value": {
+        "heading": "Eet mee\nmet je doel",
+        "subtitle": "Vertel ons wat je wilt bereiken en waar je op moet letten met eten. Dan kijken we welk schema past.",
+        "primaryCtaText": "Plan je intake",
+        "primaryCtaLink": "/contact/"
+      }
+    }
+  ]
+}

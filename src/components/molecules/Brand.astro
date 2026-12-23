@@ -1,28 +1,17 @@
 ---
-/** Molecule: the logo mark plus the site name. Used in Header (md) and Footer (sm, inverse). */
+/** Molecule: the round logo plus the site name. Used in the header, on dark. */
 import LogoMark from '../atoms/LogoMark.astro';
-import { cva } from '../../lib/cn';
-
-const nameVariants = cva('tracking-tight', {
-  variants: {
-    size: { sm: 'font-bold text-base', md: 'font-extrabold text-lg' },
-    tone: { default: 'text-neutral-900', inverse: 'text-white' },
-  },
-  defaultVariants: { size: 'md', tone: 'default' },
-});
 
 interface Props {
   name: string;
   href?: string;
-  size?: 'sm' | 'md';
-  tone?: 'default' | 'inverse';
 }
 
-const { name, href, size = 'md', tone = 'default' } = Astro.props;
+const { name, href } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
-<Tag href={href} class="flex items-center gap-2.5">
-  <LogoMark letter={name.charAt(0).toUpperCase()} size={size} tone={tone} />
-  <span class={nameVariants({ size, tone })}>{name}</span>
+<Tag href={href} class="flex items-center gap-3 text-white">
+  <LogoMark />
+  <span class="font-display text-2xl font-black uppercase leading-none">{name}</span>
 </Tag>

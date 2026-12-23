@@ -31,30 +31,30 @@ Run `npm run ai:prompt` with your natural language instruction:
 
 ```bash
 # Reorder section positions
-npm run ai:prompt "Move the stats section immediately after the hero, and put testimonials before pricing"
+npm run ai:prompt "Move the reviews section immediately after the hero, and put results before packages"
 
 # Change component layout and styling
-npm run ai:prompt "Change hero layout to centered with a punchy headline, and change services to a stacked list"
+npm run ai:prompt "Shorten the hero subtitle and rename the first button"
 
 # Rewrite copy for a specific client niche
-npm run ai:prompt "Adapt all content on the home page for a boutique AI engineering firm specializing in supply chain logistics"
+npm run ai:prompt "Rewrite the services section for people who train for the first time"
 
 # Create a brand new page from scratch
-node scripts/ai-assistant.mjs --new="fintech-audit" --title="FinTech Platform Audit" "A high-converting audit landing page with hero, 3 audit tiers in pricing, client proof stats, and a consultation CTA"
+node scripts/ai-assistant.mjs --new="bedrijfsfitness" --title="Bedrijfsfitness" "A page about coaching for companies with a hero, features and a closing section"
 ```
 
 ### Method B: In-Browser Floating AI Copilot
 
 When running `npm run dev`, look at the bottom-right corner of your browser:
 1. The **Gemini AI Copilot** floating bar shows whether your key is active.
-2. Click any of the preset buttons (*"Centered Hero"*, *"Stats to Top"*, *"Stacked Services"*) or type your own custom instruction.
+2. Click any of the preset buttons (*"Shorter Intro"*, *"Reviews Higher"*, *"Results Higher"*) or type your own custom instruction.
 3. Click **Prompt Gemini** (or **Prompt Claude**) — the backend API (`/api/ai/prompt`) updates the Keystatic JSON files and automatically refreshes your browser to show the new layout.
 
 ### Method C: Keystatic Visual CMS
 
 Open `http://localhost:4321/keystatic` in your browser:
 - **Visual Drag & Drop**: Grab section handles to reorder blocks effortlessly.
-- **Form Controls**: Change dropdowns (e.g. switch `split-right` to `centered`), edit text fields, toggle featured badges.
+- **Form Controls**: Edit text, prices and package lists, pick photos, turn a photo to color.
 - **Zero Database**: Every change commits directly to your local JSON files.
 
 ---
@@ -63,33 +63,33 @@ Open `http://localhost:4321/keystatic` in your browser:
 
 Every page is composed of blocks in `sections: [...]`. Gemini knows this schema and can manipulate any of these:
 
-| Section | Identifier | Available Layout Options | Notable Fields |
-|---|---|---|---|
-| **Hero** | `hero` | `split-right`, `split-left`, `centered`, `minimal` | `kicker`, `title`, `highlightWord`, `subtitle`, `badgeText`, `primaryCtaText`, `secondaryCtaText`, `featuredMetricNumber` |
-| **Services** | `services` | `grid-3`, `grid-2`, `stacked` | `tagline`, `heading`, `description`, `items: [{ title, summary, tag, deliverables }]` |
-| **Features** | `features` | `2`, `3`, or `4` columns | `tagline`, `heading`, `description`, `items: [{ title, description, badge }]` |
-| **Stats / Proof** | `stats` | `dark`, `bordered`, `clean` | `heading`, `subtitle`, `items: [{ value, label, detail }]` |
-| **Case Studies** | `caseStudies` | 3-column project cards | `tagline`, `heading`, `items: [{ client, title, category, outcome, link }]` |
-| **Testimonials** | `testimonials` | 2-column quotes | `tagline`, `heading`, `items: [{ quote, author, role, company }]` |
-| **Pricing** | `pricing` | 2-column or multi-tier plans | `items: [{ name, price, period, description, isPopular, featuresList, ctaLabel }]` |
-| **CTA Banner** | `ctaBanner` | `dark-panel`, `centered`, `split` | `heading`, `subtitle`, `primaryCtaText`, `secondaryCtaText`, `position` |
-| **Rich Text** | `richText` | `prose`, `wide`, `full` | `title`, `body` (plain text or markdown) |
+| Identifier | What it shows |
+|---|---|
+| `hero` | Page title over a photo, buttons, facts |
+| `services` | Two photo panels |
+| `packages` | Packages with and without a meal plan, extras |
+| `principles` | Checkerboard of photos and texts |
+| `features` | Photo and list |
+| `results` | Before and after photos |
+| `reviews` | Client reviews |
+| `coach` | Portrait, bio, certificates |
+| `gallery` | Photos of the team and clients |
+| `contact` | Contact details and form |
+| `ctaBanner` | Closing section |
+| `richText` | Long text |
+
+The exact fields are in `src/lib/ai/prompt.ts`, which is also what the AI receives.
 
 ---
 
 ## 4. Example Prompts You Can Copy & Paste
 
-### Changing Layouts & Visual Hierarchy
-- *"Switch hero to split-left with an editorial feel, change the stats layout to dark contrast, and make the services 2-column cards."*
-- *"Change the CTA banner position to 'split' and make the hero centered with an emerald badge."*
+- *"Move reviews directly under the hero."*
+- *"Put the packages with a meal plan first."*
+- *"Shorten the text of the coach section to two sentences."*
+- *"Place a richText section after the hero that explains how the intake works."*
 
-### Reordering Section Positions
-- *"Reorder the page sections so the order is: hero -> caseStudies -> stats -> services -> testimonials -> pricing -> ctaBanner."*
-- *"Place a richText section right after the hero explaining our engineering philosophy, followed by features."*
-
-### Repurposing Content for New Agency Clients
-- *"Rewrite this landing page for a mobile app development agency called 'Kite Studio'. Focus on iOS/Android native performance, 60fps animations, and Fortune 500 delivery."*
-- *"Update the pricing section to show 3 tiers: MVP Prototype (\$8k), Full Product Build (\$24k), and Fractional CTO Retainer (\$5k/mo)."*
+Check prices and claims after every prompt. The AI is told not to invent them, but it can still get them wrong.
 
 ---
 
@@ -112,10 +112,8 @@ astro-keystatic/
 │   │       ├── HeroSection.astro
 │   │       ├── ServicesSection.astro
 │   │       ├── FeaturesSection.astro
-│   │       ├── StatsSection.astro
-│   │       ├── CaseStudiesSection.astro
-│   │       ├── TestimonialsSection.astro
-│   │       ├── PricingSection.astro
+│   │       ├── PackagesSection.astro
+│   │       ├── … (one file per block in section 3)
 │   │       ├── CtaSection.astro
 │   │       └── RichTextSection.astro
 │   ├── content/

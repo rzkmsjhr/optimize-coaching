@@ -1,5 +1,7 @@
 # Blog
 
+> **Switched off on this site.** The routes are in `src/pages/_blog/`. Astro ignores folders that start with an underscore. To switch the blog on, rename the folder to `blog`, write posts in Keystatic and add a link under **Header & Footer Navigation**. The blog still has the starter's English labels.
+
 An example blog built on a Keystatic collection. Use it as is, restyle it, or copy the pattern for other collections (news, jobs, case studies).
 
 ## Where things live

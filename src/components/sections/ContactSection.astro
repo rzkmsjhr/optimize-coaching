@@ -1,0 +1,128 @@
+---
+/**
+ * Section: contact details next to a request form.
+ *
+ * The site has no mail server, so the form does not store or send anything itself: it
+ * opens the visitor's own mail app with the request filled in. `method="dialog"` makes
+ * sure that without JavaScript nothing typed here ends up in a URL. To send from the
+ * server instead, add a route with defineJsonEndpoint() (docs/SECURITY.md) and post to it.
+ *
+ * Links like /contact/?pakket=online-coaching preselect the matching option.
+ */
+import Section from '../atoms/Section.astro';
+import Button from '../atoms/Button.astro';
+import Field from '../atoms/Field.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import ContactLinks from '../molecules/ContactLinks.astro';
+import { getSiteSettings } from '../../lib/keystatic';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  formHeading?: string;
+  optionsList?: string;
+}
+
+const { heading, description, formHeading, optionsList = '' } = Astro.props;
+const settings = await getSiteSettings();
+const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const options = optionsList.split('\n').map((o) => o.trim()).filter(Boolean).map((o) => ({ label: o, slug: slugify(o) }));
+const email = settings?.contactEmail ?? '';
+const phone = settings?.contactPhone ?? '';
+---
+
+<Section spacing="lg" divider={false}>
+  <div class="grid gap-14 lg:grid-cols-12 lg:gap-20">
+    <div class="lg:col-span-5">
+      {heading && <Heading size="lg">{heading}</Heading>}
+      {description && <Text size="lead" tone="default" class="mt-4">{description}</Text>}
+      <ContactLinks phone={phone} email={email} class="mt-6 text-brand-700" />
+      {(settings?.locations ?? []).length > 0 && (
+        <p class="mt-12 font-bold text-neutral-950">Hier trainen we</p>
+        <dl class="mt-3 border-t-2 border-neutral-950">
+          {settings!.locations.map((l) => (
+            <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-neutral-300 py-4">
+              <dt class="font-bold text-neutral-950">{l.city}</dt>
+              <dd class="text-neutral-700">{l.name}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+
+    <form method="dialog" data-contact-form data-email={email} class="grid gap-6 bg-neutral-100 p-5 sm:p-8 lg:col-span-7 lg:p-12">
+      {formHeading && <Heading size="lg">{formHeading}</Heading>}
+      <div class="grid gap-6 sm:grid-cols-2">
+        <Field id="naam" label="Naam" autocomplete="name" required error="Vul je naam in." />
+        <Field id="telefoon" label="Telefoonnummer (niet verplicht)" type="tel" autocomplete="tel" />
+      </div>
+      {options.length > 0 && (
+        <Field id="pakket" label="Waar heb je interesse in?" as="select">
+          <option value="">Weet ik nog niet</option>
+          {options.map((o) => <option value={o.label} data-slug={o.slug}>{o.label}</option>)}
+        </Field>
+      )}
+      <Field id="bericht" label="Wat wil je bereiken?" as="textarea" required error="Schrijf kort op wat je wilt bereiken." />
+      <div class="grid gap-4">
+        <Button type="submit" variant="brand" class="justify-self-start">Maak mijn e-mail klaar</Button>
+        <Text size="sm" tone="default">
+          Je eigen mailprogramma opent met je aanvraag erin. Je verstuurt hem daarna zelf. Deze website bewaart niets.
+        </Text>
+        <p role="status" data-contact-status class="font-bold text-neutral-950 empty:hidden"></p>
+      </div>
+    </form>
+  </div>
+</Section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const select = form.querySelector<HTMLSelectElement>('#pakket');
+    const wanted = new URLSearchParams(location.search).get('pakket');
+    const match = wanted && [...(select?.options ?? [])].find((o) => o.dataset.slug === wanted);
+    if (select && match) select.value = match.value;
+
+    // Keep aria-invalid and the error reference in step with the visual :user-invalid state,
+    // so a screen reader hears the error only after someone has used the field.
+    type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+    const sync = (el: Control) => {
+      const invalid = el.matches(':user-invalid');
+      el.setAttribute('aria-invalid', String(invalid));
+      if (invalid && el.dataset.error) el.setAttribute('aria-describedby', el.dataset.error);
+      else el.removeAttribute('aria-describedby');
+    };
+    form.querySelectorAll<Control>('input, textarea, select').forEach((el) => {
+      sync(el);
+      for (const type of ['blur', 'input', 'change', 'invalid']) el.addEventListener(type, () => sync(el));
+    });
+
+    // The Dutch error texts replace the browser's own message bubble. Focus goes to the first
+    // field that needs attention. Runs in the capture phase, because `invalid` doesn't bubble.
+    form.addEventListener(
+      'invalid',
+      (event) => {
+        event.preventDefault();
+        form.querySelector<Control>('input:invalid, textarea:invalid, select:invalid')?.focus();
+      },
+      true
+    );
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const value = (key: string) => String(data.get(key) ?? '').trim();
+      const choice = value('pakket');
+      const details = [
+        `Naam: ${value('naam')}`,
+        value('telefoon') && `Telefoon: ${value('telefoon')}`,
+        choice && `Interesse in: ${choice}`,
+      ].filter(Boolean);
+      const body = [...details, '', value('bericht')].join('\r\n');
+      const subject = choice ? `Aanvraag ${choice}` : 'Aanvraag intake';
+      const status = form.querySelector('[data-contact-status]');
+      if (status) status.textContent = `Je mailprogramma opent nu. Gebeurt er niets? Mail dan zelf naar ${form.dataset.email}.`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>

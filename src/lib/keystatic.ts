@@ -7,11 +7,14 @@ export type PageSection = {
   discriminant:
     | 'hero'
     | 'services'
+    | 'packages'
+    | 'principles'
     | 'features'
-    | 'stats'
-    | 'caseStudies'
-    | 'testimonials'
-    | 'pricing'
+    | 'results'
+    | 'reviews'
+    | 'coach'
+    | 'gallery'
+    | 'contact'
     | 'ctaBanner'
     | 'richText';
   value: Record<string, any>;

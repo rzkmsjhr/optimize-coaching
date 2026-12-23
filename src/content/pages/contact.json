@@ -1,13 +1,34 @@
 {
-  "slug": "contact",
-  "title": "Contact",
-  "description": "Contact",
+  "title": "Contact en intake plannen | Optimize Coaching",
+  "description": "Plan een intake bij Optimize Coaching. Bel 06 38606216, mail info@optimize-coaching.nl of vul het formulier in.",
+  "seo": {
+    "schemaType": "ContactPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
   "sections": [
     {
       "discriminant": "hero",
       "value": {
-        "title": "Contact",
-        "layout": "split-right"
+        "title": "Plan je\nintake",
+        "subtitle": "Vertel wat je wilt bereiken. In de intake bespreken we je doel, je niveau en welk pakket daarbij past.",
+        "layout": "compact",
+        "photo": null,
+        "primaryCtaText": "",
+        "primaryCtaLink": "",
+        "secondaryCtaText": "",
+        "secondaryCtaLink": "",
+        "facts": []
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Liever bellen of mailen?",
+        "description": "Stel je vraag direct aan een coach.",
+        "formHeading": "Je aanvraag",
+        "optionsList": "Online Coaching\nPersonal Training\nOnline Coaching Premium\nAll-in Coaching\nLos trainingsschema\nLos voedingsschema"
       }
     }
   ]

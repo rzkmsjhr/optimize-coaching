@@ -1,8 +1,28 @@
 {
   "rules": [
     {
-      "from": "/old-contact",
-      "to": "/contact",
+      "from": "/trainingsschemas",
+      "to": "/online-coaching/",
+      "permanent": true
+    },
+    {
+      "from": "/voedingsschemas",
+      "to": "/voeding/",
+      "permanent": true
+    },
+    {
+      "from": "/personal-coaching",
+      "to": "/personal-training/",
+      "permanent": true
+    },
+    {
+      "from": "/personal-coaching-tiel",
+      "to": "/personal-training/",
+      "permanent": true
+    },
+    {
+      "from": "/udeon-u-de-ondernemer",
+      "to": "/",
       "permanent": true
     }
   ]

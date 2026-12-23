@@ -32,10 +32,11 @@ The default package manager is **npm** (`package-lock.json` is the committed loc
 | `npm run build` | Builds the production bundle | Content pages are prerendered to static HTML; only `/api/*` and `/keystatic` run on the `@astrojs/node` server |
 | `npm run check` | Type checks the project (`astro check`) | Run before every pull request; CI runs it with the build |
 | `npm run hooks:install` | Turns on the gitleaks pre-commit secret scan | Once per clone; needs gitleaks installed (`docs/SECURITY.md`) |
+| `npm run deploy:cloudflare` | Builds the live site and uploads it to Cloudflare | See [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md) first |
 | `npm run preview` | Previews the compiled production build locally | Tests the production build before deployment |
 | `npm run make:section <name>` | **Scaffolds a new modular section** | Generates component + prints Keystatic, renderer & AI schemas |
 | `npm run reset:blank` | **Wipes demo & resets to blank canvas** | Prepares clean boilerplate for a new client project |
-| `npm run ai:prompt "<prompt>"` | Prompts the AI provider to modify content & layouts | `npm run ai:prompt "Move stats above services"` |
+| `npm run ai:prompt "<prompt>"` | Prompts the AI provider to modify content & layouts | `npm run ai:prompt "Move reviews above services"` |
 | `npm run ai:status` | Validates the AI provider's key & model | Checks `.env` key and displays current active model |
 | `npm run ai:list` | Lists all pages and their active sections | Quick terminal overview of content structure |
 
@@ -81,15 +82,20 @@ Open:
 All pages are assembled from modular section blocks stored as JSON in `src/content/pages/*.json`.
 
 ### Available Standard Blocks:
-* `hero`: Split or centered hero banner with CTA buttons.
-* `services`: Grid or stacked list of agency capabilities.
-* `features`: 2/3-column card features with iconography.
-* `stats`: Light, dark, or bordered metric callouts.
-* `caseStudies`: Portfolio cards with tags, metrics, and case study links.
-* `testimonials`: Client quotes with star ratings and author badges.
-* `pricing`: Dynamic 2/3-column pricing tier cards.
-* `ctaBanner`: High-conversion lead-gen banner.
-* `richText`: Clean typography block for long-form content.
+* `hero`: Page title over a photo, with buttons and optional facts.
+* `services`: Online coaching and personal training as two photo panels.
+* `packages`: Packages with and without a meal plan, plus loose extras.
+* `principles`: Checkerboard of photos and short texts.
+* `features`: Photo next to a list.
+* `results`: Before and after photos.
+* `reviews`: Client reviews.
+* `coach`: Portrait, bio and certificates.
+* `gallery`: Team and client photos.
+* `contact`: Contact details and the request form.
+* `ctaBanner`: Closing section with contact details.
+* `richText`: Long-form text.
+
+Photos live in their own collection (**Photos** in Keystatic). A section picks a photo by name.
 
 ### Adding a New Custom Section:
 Run the agency scaffolder:
@@ -114,7 +120,7 @@ When `ENABLE_AI_COPILOT="true"`, a floating Copilot bar appears on the bottom-ri
 ### 2. Terminal CLI
 You can also prompt from your terminal:
 ```bash
-npm run ai:prompt "Move stats above services and rewrite copy for a dental clinic"
+npm run ai:prompt "Move reviews above services and shorten the hero text"
 npm run ai:prompt -- --page=contact --provider=claude "Make the hero centered"
 npm run ai:prompt -- --page=contact --undo     # same undo stack as the browser bar
 ```

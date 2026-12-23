@@ -1,7 +1,7 @@
 ---
 /**
  * Molecule: a primary and an optional secondary call-to-action, side by side.
- * Each button renders only when it has text. Set `tone` to match the background.
+ * Each button renders only when it has text and a link. Set `tone` to match the background.
  */
 import Button, { type ButtonVariant } from '../atoms/Button.astro';
 import { cn } from '../../lib/cn';
@@ -11,33 +11,21 @@ interface Props {
   primaryHref?: string;
   secondaryText?: string;
   secondaryHref?: string;
-  tone?: 'light' | 'dark';
-  align?: 'start' | 'center';
+  tone?: 'light' | 'dark' | 'brand';
   class?: string;
 }
 
-const {
-  primaryText,
-  primaryHref = '#contact',
-  secondaryText,
-  secondaryHref = '#',
-  tone = 'light',
-  align = 'start',
-  class: className,
-} = Astro.props;
+const { primaryText, primaryHref, secondaryText, secondaryHref, tone = 'light', class: className } = Astro.props;
 
-const primaryVariant: ButtonVariant = tone === 'dark' ? 'inverse' : 'primary';
-const secondaryVariant: ButtonVariant = tone === 'dark' ? 'inverse-muted' : 'secondary';
+const primaryVariant: ButtonVariant = tone === 'brand' ? 'inverse' : 'brand';
+const secondaryVariant: ButtonVariant = tone === 'light' ? 'secondary' : 'inverse-muted';
+const primary = primaryText && primaryHref;
+const secondary = secondaryText && secondaryHref;
 ---
 
-{(primaryText || secondaryText) && (
-  <div class={cn('flex flex-wrap items-center gap-4', align === 'center' && 'justify-center', className)}>
-    {primaryText && <Button href={primaryHref} variant={primaryVariant}>{primaryText}</Button>}
-    {secondaryText && (
-      <Button href={secondaryHref} variant={secondaryVariant}>
-        {secondaryText}
-        <slot name="secondary-suffix" />
-      </Button>
-    )}
+{(primary || secondary) && (
+  <div class={cn('flex flex-wrap items-center gap-4', className)}>
+    {primary && <Button href={primaryHref} variant={primaryVariant}>{primaryText}</Button>}
+    {secondary && <Button href={secondaryHref} variant={secondaryVariant}>{secondaryText}</Button>}
   </div>
 )}

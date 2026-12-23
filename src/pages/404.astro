@@ -1,32 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/atoms/Container.astro';
-import Eyebrow from '../components/atoms/Eyebrow.astro';
 import Heading from '../components/atoms/Heading.astro';
 import Text from '../components/atoms/Text.astro';
-import Button from '../components/atoms/Button.astro';
-import { isAiCopilotEnabled } from '../lib/ai/env';
-import { cmsEntryPath, cmsMode } from '../lib/security/cms';
-
-// CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
-const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
+import CtaGroup from '../components/molecules/CtaGroup.astro';
 ---
 
-<Layout title="Page Not Found | Standard Agency" noindex>
-  <Container width="prose" class="min-h-[60vh] flex items-center justify-center py-20">
-    <div class="max-w-md mx-auto text-center">
-      <Eyebrow class="font-mono">Error 404</Eyebrow>
-      <Heading as="h1" size="xl" class="mt-2 mb-4">Page Not Found</Heading>
-      <Text size="sm" class="mb-8">
-        The page you are looking for does not exist or may have been renamed in Keystatic CMS.
+<Layout title="Pagina niet gevonden | Optimize Coaching" noindex>
+  <div class="bg-neutral-950 text-white">
+    <Container class="flex min-h-[70svh] flex-col justify-center py-20">
+      <Heading as="h1" size="2xl" tone="inverse">Deze pagina<br />bestaat niet</Heading>
+      <Text size="lead" tone="inverse-muted" class="mt-6 max-w-lg">
+        Misschien is de link verouderd. Bekijk de pakketten of stel je vraag aan een coach.
       </Text>
-      <div class="flex items-center justify-center gap-4">
-        <Button href="/" size="sm">Return Home</Button>
-        {showCmsLink && (
-          <Button href={cmsHref} variant="secondary" size="sm">Open Keystatic Admin</Button>
-        )}
-      </div>
-    </div>
-  </Container>
+      <CtaGroup
+        tone="dark"
+        primaryText="Bekijk de pakketten"
+        primaryHref="/#pakketten"
+        secondaryText="Neem contact op"
+        secondaryHref="/contact/"
+        class="mt-9"
+      />
+    </Container>
+  </div>
 </Layout>

@@ -1,28 +1,21 @@
 ---
-/** Atom: the square monogram used as the site logo. Replace it with an SVG logo per client. */
-import { cva, type VariantProps } from '../../lib/cn';
+/** Atom: the round Optimize Coaching logo. Decorative: the name next to it is the accessible text. */
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo.png';
+import { cn, cva, type VariantProps } from '../../lib/cn';
 
-export const logoMarkVariants = cva('flex items-center justify-center', {
+export const logoMarkVariants = cva('w-auto shrink-0', {
   variants: {
-    size: {
-      sm: 'w-7 h-7 rounded text-xs font-bold',
-      md: 'w-8 h-8 rounded-lg text-sm font-black',
-    },
-    tone: {
-      default: 'bg-neutral-900 text-white',
-      inverse: 'bg-white text-neutral-900',
-    },
+    size: { sm: 'h-11', md: 'h-12', xl: 'h-40 lg:h-56' },
   },
-  defaultVariants: { size: 'md', tone: 'default' },
+  defaultVariants: { size: 'md' },
 });
 
 interface Props extends VariantProps<typeof logoMarkVariants> {
-  letter?: string;
+  class?: string;
 }
 
-const { letter = 'S', size, tone } = Astro.props;
+const { size, class: className } = Astro.props;
 ---
 
-<span aria-hidden="true" class={logoMarkVariants({ size, tone })}>
-  {letter}
-</span>
+<Image src={logo} alt="" height={size === 'xl' ? 448 : 96} loading={size === 'xl' ? 'lazy' : 'eager'} class={cn(logoMarkVariants({ size }), className)} />

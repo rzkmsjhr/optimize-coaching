@@ -1,0 +1,32 @@
+---
+/** Section: a strip of small photos (Instagram size) with a link to the full profile. */
+import Container from '../atoms/Container.astro';
+import Button from '../atoms/Button.astro';
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import { getPhoto } from '../../lib/photos';
+
+interface Props {
+  heading?: string;
+  linkText?: string;
+  linkUrl?: string;
+  items?: Array<{ photo?: string | null }>;
+}
+
+const { heading, linkText, linkUrl, items = [] } = Astro.props;
+const photos = (await Promise.all(items.map((i) => getPhoto(i.photo)))).filter((p) => p !== null);
+---
+
+{photos.length > 0 && (
+  <section class="bg-neutral-950 text-white">
+    <Container class="flex flex-wrap items-end justify-between gap-6 py-12 lg:py-16">
+      {heading && <Heading size="lg" tone="inverse">{heading}</Heading>}
+      {linkText && linkUrl && <Button href={linkUrl} variant="inverse-muted" size="sm">{linkText}</Button>}
+    </Container>
+    <ul class="mx-auto grid max-w-[120rem] grid-cols-2 gap-px border-y border-neutral-800 bg-neutral-800 sm:grid-cols-3 lg:grid-cols-6">
+      {photos.map((photo) => (
+        <li><Photo photo={photo} sizes="(min-width: 1024px) 17vw, (min-width: 640px) 34vw, 50vw" class="aspect-4/5 w-full" /></li>
+      ))}
+    </ul>
+  </section>
+)}

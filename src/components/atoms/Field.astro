@@ -1,0 +1,29 @@
+---
+/**
+ * Atom: a labelled form control (input, textarea or select) with an optional error text.
+ * The error shows through :user-invalid, so only after someone has used the field.
+ * For a select, pass the <option>s as children.
+ */
+interface Props {
+  id: string;
+  label: string;
+  as?: 'input' | 'textarea' | 'select';
+  type?: 'text' | 'tel' | 'email';
+  autocomplete?: 'name' | 'tel' | 'email';
+  required?: boolean;
+  error?: string;
+}
+
+const { id, label, as = 'input', type = 'text', autocomplete, required = false, error } = Astro.props;
+const errorId = error ? `${id}-fout` : undefined;
+const control =
+  'peer w-full border-2 border-neutral-500 bg-white px-4 text-lg text-neutral-950 hover:border-neutral-950 user-invalid:border-danger-700';
+---
+
+<div class="flex flex-col gap-2">
+  <label for={id} class="font-bold text-neutral-950">{label}</label>
+  {as === 'input' && <input id={id} name={id} type={type} autocomplete={autocomplete} required={required} data-error={errorId} class:list={[control, 'min-h-13']} />}
+  {as === 'textarea' && <textarea id={id} name={id} rows="5" required={required} data-error={errorId} class:list={[control, 'py-3']}></textarea>}
+  {as === 'select' && <select id={id} name={id} required={required} data-error={errorId} class:list={[control, 'min-h-13']}><slot /></select>}
+  {error && <p id={errorId} class="hidden font-bold text-danger-700 peer-user-invalid:block">{error}</p>}
+</div>
