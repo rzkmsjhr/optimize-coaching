@@ -1,7 +1,8 @@
 ---
 /**
- * Organism: the pop-up that asks for an e-mail address for the free intake. Opens as soon
- * as the page loads. After closing it stays away for 30 days in that browser.
+ * Organism: the pop-up that asks for an e-mail address for the free intake. Home page only.
+ * Opens 5 seconds after the page loads. Closed without a request, it comes back once, a
+ * minute later. After that, or after a request, it never shows again in that browser.
  * Texts and the on/off switch: Keystatic → Settings → Intake Pop-up.
  *
  * Not connected to anything yet: like the contact form, it opens the visitor's own mail app
@@ -44,29 +45,37 @@ const email = (await getSiteSettings())?.contactEmail;
 <script>
   import { useFieldErrors } from '../../lib/form-errors';
 
-  const KEY = 'intake-popup-closed';
-  const DAYS_AWAY = 30;
+  const FIRST_DELAY = 5_000;
+  const SECOND_DELAY = 60_000;
+  const MAX_TIMES = 2;
+  const KEY = 'intake-popup-shown';
 
-  // Storage can be blocked by the browser. Then the pop-up shows on every page load.
-  const closedRecently = () => {
+  // Storage can be blocked by the browser. Then the count holds for this page view only.
+  let shown = 0;
+  try {
+    shown = Number(localStorage.getItem(KEY)) || 0;
+  } catch {}
+  const remember = (times: number) => {
+    shown = times;
     try {
-      return Date.now() - Number(localStorage.getItem(KEY)) < DAYS_AWAY * 86_400_000;
-    } catch {
-      return false;
-    }
-  };
-  const rememberClosed = () => {
-    try {
-      localStorage.setItem(KEY, String(Date.now()));
+      localStorage.setItem(KEY, String(times));
     } catch {}
   };
 
   const popup = document.querySelector<HTMLDialogElement>('[data-intake]');
   const form = popup?.querySelector<HTMLFormElement>('[data-intake-form]');
 
-  if (popup && form && !closedRecently()) {
+  if (popup && form && shown < MAX_TIMES) {
+    const openAfter = (delay: number) =>
+      setTimeout(() => {
+        // Not on top of the open mobile menu: try again a minute later.
+        if (document.querySelector('dialog[open]')) return openAfter(SECOND_DELAY);
+        remember(shown + 1);
+        popup.showModal();
+      }, delay);
+
     // Fires for every way of closing: the button, Escape and a click outside.
-    popup.addEventListener('close', rememberClosed);
+    popup.addEventListener('close', () => shown < MAX_TIMES && openAfter(SECOND_DELAY));
     popup.querySelector('[data-intake-close]')?.addEventListener('click', () => popup.close());
 
     // Safari has no `closedby`. Press and release must both be outside, so selecting text
@@ -89,11 +98,12 @@ const email = (await getSiteSettings())?.contactEmail;
     useFieldErrors(form);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      remember(MAX_TIMES);
       const status = form.querySelector('[data-intake-status]');
       if (status) status.textContent = `Je mailprogramma opent nu. Gebeurt er niets? Mail dan zelf naar ${form.dataset.email}.`;
       sendRequest(String(new FormData(form).get('intake-email') ?? '').trim());
     });
 
-    popup.showModal();
+    openAfter(shown ? SECOND_DELAY : FIRST_DELAY);
   }
 </script>

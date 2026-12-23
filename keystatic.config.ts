@@ -452,7 +452,7 @@ export default config({
       schema: {
         enabled: fields.checkbox({
           label: 'Show the pop-up',
-          description: 'Opens when a visitor arrives, except on the contact and privacy pages. After closing it stays away for 30 days.',
+          description: 'Home page only. Opens after 5 seconds, comes back once a minute after closing, and then never again for that visitor.',
           defaultValue: false,
         }),
         title: fields.text({

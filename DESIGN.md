@@ -176,7 +176,7 @@ src/components/
 | `ctaBanner` | Closing section in blue |
 | `richText` | Long text such as the privacy statement |
 
-Organisms: `Header`, `Footer`, `IntakePopup` (asks for an e-mail address on arrival; texts and on/off switch in Keystatic → Settings → Intake Pop-up), `AiAssistantBar`, `SeoHead`, `Analytics`, and `BlogIndex` (category filters, featured post, and post grid for `/blog/` and its category pages).
+Organisms: `Header`, `Footer`, `IntakePopup` (home page only, asks for an e-mail address after 5 seconds; texts and on/off switch in Keystatic → Settings → Intake Pop-up), `AiAssistantBar`, `SeoHead`, `Analytics`, and `BlogIndex` (category filters, featured post, and post grid for `/blog/` and its category pages).
 
 ### Typography: `Heading`, `Text`, `Eyebrow`
 

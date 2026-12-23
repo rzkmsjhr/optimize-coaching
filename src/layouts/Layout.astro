@@ -24,8 +24,6 @@ const {
   ...seo
 } = Astro.props;
 
-// Not where someone already fills in the contact form or reads the privacy statement, nor on the 404.
-const showIntakePopup = !!pageSlug && !['contact', 'privacy-policy'].includes(pageSlug);
 const showAi = isAiCopilotEnabled() && !!pageSlug;
 ---
 
@@ -63,7 +61,7 @@ const showAi = isAiCopilotEnabled() && !!pageSlug;
       <slot />
     </main>
     <Footer />
-    {showIntakePopup && <IntakePopup />}
+    {pageSlug === 'home' && <IntakePopup />}
     {showAi && <AiAssistantBar pageSlug={pageSlug} />}
   </body>
 </html>
