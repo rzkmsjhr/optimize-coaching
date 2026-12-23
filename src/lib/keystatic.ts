@@ -57,6 +57,16 @@ export async function getSiteSettings() {
   }
 }
 
+/** The intake pop-up (organisms/IntakePopup.astro). */
+export async function getIntakePopup() {
+  try {
+    return await reader.singletons.intakePopup.read();
+  } catch (error) {
+    console.error('Error reading intake pop-up settings:', error);
+    return null;
+  }
+}
+
 export async function getBlogSettings() {
   try {
     return await reader.singletons.blog.read();

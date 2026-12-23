@@ -1,6 +1,7 @@
 ---
 import Header from '../components/organisms/Header.astro';
 import Footer from '../components/organisms/Footer.astro';
+import IntakePopup from '../components/organisms/IntakePopup.astro';
 import AiAssistantBar from '../components/organisms/AiAssistantBar.astro';
 import Analytics from '../components/organisms/Analytics.astro';
 import SeoHead, { type SeoProps } from '../components/organisms/SeoHead.astro';
@@ -23,6 +24,8 @@ const {
   ...seo
 } = Astro.props;
 
+// Not where someone already fills in the contact form or reads the privacy statement, nor on the 404.
+const showIntakePopup = !!pageSlug && !['contact', 'privacy-policy'].includes(pageSlug);
 const showAi = isAiCopilotEnabled() && !!pageSlug;
 ---
 
@@ -60,6 +63,7 @@ const showAi = isAiCopilotEnabled() && !!pageSlug;
       <slot />
     </main>
     <Footer />
+    {showIntakePopup && <IntakePopup />}
     {showAi && <AiAssistantBar pageSlug={pageSlug} />}
   </body>
 </html>

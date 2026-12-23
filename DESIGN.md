@@ -12,7 +12,7 @@ Local fitness coaching for people in Tiel, Rosmalen and online who are choosing 
 
 | Decision | Reason |
 |---|---|
-| One color, the logo blue (`brand-600`, `#2d6dae`) | It is the client's color and it replaces the red of the old site. It marks the main action, the current page, the selected filter, the lead review and the closing section. |
+| One color, the logo blue (`brand-600`, `#2d6dae`) | It is the client's color and it replaces the red of the old site. It marks the main action, the current page, the selected filter, the lead review, the closing section and the intake pop-up. |
 | Near-black and white, no tinted greys | The blue stays the only color on the page. |
 | One family in two widths (Sofia Sans, Sofia Sans Extra Condensed) | Condensed capitals give the headlines the weight of gym signage. The normal width keeps long package lists readable. |
 | Photos in greyscale | They come from different cameras, phones and years. Greyscale makes them one set. Only food keeps its color, because the color is the information there. |
@@ -41,7 +41,7 @@ Red appears in one place: form errors (`danger-*`), always with text.
 | Scale | Utility prefix | Default | Use for |
 |---|---|---|---|
 | Neutral | `neutral-50` to `neutral-950` | Greys without a tint | Text, surfaces, borders, dark sections |
-| Brand | `brand-50` to `brand-950` | The logo blue, `600` is the exact color | Main action, current page, selected filter, lead review, closing section |
+| Brand | `brand-50` to `brand-950` | The logo blue, `600` is the exact color | Main action, current page, selected filter, lead review, closing section, intake pop-up |
 | Success | `success-*` | Tailwind emerald | Status dots, positive states |
 | Warning | `warning-*` | Tailwind amber | Warnings, "action needed" notices |
 | Danger | `danger-*` | Tailwind rose | Errors, destructive states |
@@ -114,7 +114,7 @@ These are Tailwind's defaults: `sm` 640px · `md` 768px · `lg` 1024px · `xl` 1
 src/components/
 ├── atoms/        Single-purpose primitives. No data fetching, no other components except atoms.
 ├── molecules/    Small combinations of atoms with one job (a card, a section header, a CTA pair).
-├── organisms/    Site chrome built from molecules and atoms (Header, Footer, AiAssistantBar).
+├── organisms/    Site chrome built from molecules and atoms (Header, Footer, IntakePopup, AiAssistantBar).
 ├── sections/     Page-level CMS blocks rendered by SectionRenderer. Built from all of the above.
 └── SectionRenderer.astro   Maps Keystatic block discriminants to sections.
 ```
@@ -176,7 +176,7 @@ src/components/
 | `ctaBanner` | Closing section in blue |
 | `richText` | Long text such as the privacy statement |
 
-Organisms: `Header`, `Footer`, `AiAssistantBar`, `SeoHead`, `Analytics`, and `BlogIndex` (category filters, featured post, and post grid for `/blog/` and its category pages).
+Organisms: `Header`, `Footer`, `IntakePopup` (asks for an e-mail address on arrival; texts and on/off switch in Keystatic → Settings → Intake Pop-up), `AiAssistantBar`, `SeoHead`, `Analytics`, and `BlogIndex` (category filters, featured post, and post grid for `/blog/` and its category pages).
 
 ### Typography: `Heading`, `Text`, `Eyebrow`
 

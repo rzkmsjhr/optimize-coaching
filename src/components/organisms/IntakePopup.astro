@@ -1,0 +1,99 @@
+---
+/**
+ * Organism: the pop-up that asks for an e-mail address for the free intake. Opens as soon
+ * as the page loads. After closing it stays away for 30 days in that browser.
+ * Texts and the on/off switch: Keystatic → Settings → Intake Pop-up.
+ *
+ * Not connected to anything yet: like the contact form, it opens the visitor's own mail app
+ * with the request filled in. To connect a newsletter or CRM, replace `sendRequest` below
+ * with a post to a route made with defineJsonEndpoint() (docs/SECURITY.md).
+ */
+import { getIntakePopup, getSiteSettings } from '../../lib/keystatic';
+import Button from '../atoms/Button.astro';
+import Field from '../atoms/Field.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+const popup = await getIntakePopup();
+const email = (await getSiteSettings())?.contactEmail;
+---
+
+{popup?.enabled && popup.title && email && (
+  <dialog
+    data-intake
+    aria-labelledby="intake-titel"
+    {...{ closedby: 'any' }}
+    class="m-auto w-[calc(100%-2rem)] max-w-xl overflow-y-auto overscroll-contain bg-white opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-200 open:opacity-100 starting:open:opacity-0 motion-safe:translate-y-6 motion-safe:open:translate-y-0 motion-safe:starting:open:translate-y-6 backdrop:bg-black/80"
+  >
+    <div class="notch notch-lg notch-brand-600 focus-white flex items-start justify-between gap-4 p-5 pb-8 sm:p-8 sm:pb-10">
+      <Heading as="p" id="intake-titel" size="xl" tone="inverse" class="whitespace-pre-line">{popup.title}</Heading>
+      <Button data-intake-close variant="inverse-muted" size="sm" class="shrink-0">Sluiten</Button>
+    </div>
+    <form method="dialog" data-intake-form data-email={email} class="grid gap-6 p-5 sm:p-8">
+      {popup.text && <Text size="lead" tone="default">{popup.text}</Text>}
+      <Field id="intake-email" label="E-mailadres" type="email" autocomplete="email" required autofocus error="Vul een geldig e-mailadres in." />
+      <div class="grid gap-4">
+        <Button type="submit" variant="brand" class="justify-self-start">{popup.buttonText || 'Vraag mijn intake aan'}</Button>
+        <Text size="sm" tone="default">Je eigen mailprogramma opent met je aanvraag erin. Je verstuurt hem daarna zelf.</Text>
+        <p role="status" data-intake-status class="font-bold text-neutral-950 empty:hidden"></p>
+      </div>
+    </form>
+  </dialog>
+)}
+
+<script>
+  import { useFieldErrors } from '../../lib/form-errors';
+
+  const KEY = 'intake-popup-closed';
+  const DAYS_AWAY = 30;
+
+  // Storage can be blocked by the browser. Then the pop-up shows on every page load.
+  const closedRecently = () => {
+    try {
+      return Date.now() - Number(localStorage.getItem(KEY)) < DAYS_AWAY * 86_400_000;
+    } catch {
+      return false;
+    }
+  };
+  const rememberClosed = () => {
+    try {
+      localStorage.setItem(KEY, String(Date.now()));
+    } catch {}
+  };
+
+  const popup = document.querySelector<HTMLDialogElement>('[data-intake]');
+  const form = popup?.querySelector<HTMLFormElement>('[data-intake-form]');
+
+  if (popup && form && !closedRecently()) {
+    // Fires for every way of closing: the button, Escape and a click outside.
+    popup.addEventListener('close', rememberClosed);
+    popup.querySelector('[data-intake-close]')?.addEventListener('click', () => popup.close());
+
+    // Safari has no `closedby`. Press and release must both be outside, so selecting text
+    // in the field and letting go next to the pop-up doesn't close it.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = popup.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      popup.addEventListener('pointerdown', (e) => (pressedOutside = outside(e)));
+      popup.addEventListener('pointerup', (e) => pressedOutside && outside(e) && popup.close());
+    }
+
+    const sendRequest = (visitorEmail: string) => {
+      const body = `Hallo,\r\n\r\nIk wil graag een gratis intake. Mijn e-mailadres is ${visitorEmail}.`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Aanvraag gratis intake')}&body=${encodeURIComponent(body)}`;
+    };
+
+    useFieldErrors(form);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const status = form.querySelector('[data-intake-status]');
+      if (status) status.textContent = `Je mailprogramma opent nu. Gebeurt er niets? Mail dan zelf naar ${form.dataset.email}.`;
+      sendRequest(String(new FormData(form).get('intake-email') ?? '').trim());
+    });
+
+    popup.showModal();
+  }
+</script>

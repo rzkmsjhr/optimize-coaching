@@ -50,7 +50,7 @@ export default config({
   ui: {
     navigation: {
       Website: ['pages', 'photos'],
-      Settings: ['navigation', 'siteSettings', 'redirects'],
+      Settings: ['navigation', 'siteSettings', 'intakePopup', 'redirects'],
       // The public blog pages are switched off (src/pages/_blog), see docs/BLOG.md.
       'Blog (not live)': ['posts', 'blog'],
     },
@@ -443,6 +443,25 @@ export default config({
           label: 'Footer Notice',
           description: 'Leave empty for "© <year> <website name>".',
         }),
+      },
+    }),
+    intakePopup: singleton({
+      label: 'Intake Pop-up',
+      path: 'src/content/settings/intake-popup',
+      format: { data: 'json' },
+      schema: {
+        enabled: fields.checkbox({
+          label: 'Show the pop-up',
+          description: 'Opens when a visitor arrives, except on the contact and privacy pages. After closing it stays away for 30 days.',
+          defaultValue: false,
+        }),
+        title: fields.text({
+          label: 'Title',
+          description: 'Press Enter to choose where a line breaks.',
+          multiline: true,
+        }),
+        text: fields.text({ label: 'Text', multiline: true }),
+        buttonText: fields.text({ label: 'Button Text' }),
       },
     }),
     redirects: singleton({

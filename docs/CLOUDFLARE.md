@@ -9,7 +9,7 @@ The live site runs on Cloudflare Workers as static files. There is no server and
 
 ```bash
 npm run build:cloudflare     # build only
-npm run preview:cloudflare   # serve that build in Cloudflare's local runtime, http://localhost:8787
+npm run preview:cloudflare   # serve that build in Cloudflare's local runtime, http://localhost:8787. Restart it after every build
 npm run deploy:cloudflare    # build and upload
 ```
 

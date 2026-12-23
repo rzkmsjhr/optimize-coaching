@@ -103,9 +103,11 @@
     scroll-padding-top: 6rem;
   }
 
-  /* The page behind the open mobile menu stays put */
+  /* The page behind the open menu or pop-up stays put. The gutter keeps the room of the
+     scrollbar, so nothing jumps sideways. */
   html:has(dialog[open]) {
     overflow: hidden;
+    scrollbar-gutter: stable;
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -11,10 +11,12 @@ interface Props {
   type?: 'text' | 'tel' | 'email';
   autocomplete?: 'name' | 'tel' | 'email';
   required?: boolean;
+  /** Only inside a <dialog>: the field gets focus when the dialog opens. */
+  autofocus?: boolean;
   error?: string;
 }
 
-const { id, label, as = 'input', type = 'text', autocomplete, required = false, error } = Astro.props;
+const { id, label, as = 'input', type = 'text', autocomplete, required = false, autofocus = false, error } = Astro.props;
 const errorId = error ? `${id}-fout` : undefined;
 const control =
   'peer w-full border-2 border-neutral-500 bg-white px-4 text-lg text-neutral-950 hover:border-neutral-950 user-invalid:border-danger-700';
@@ -22,7 +24,7 @@ const control =
 
 <div class="flex flex-col gap-2">
   <label for={id} class="font-bold text-neutral-950">{label}</label>
-  {as === 'input' && <input id={id} name={id} type={type} autocomplete={autocomplete} required={required} data-error={errorId} class:list={[control, 'min-h-13']} />}
+  {as === 'input' && <input id={id} name={id} type={type} autocomplete={autocomplete} required={required} autofocus={autofocus} data-error={errorId} class:list={[control, 'min-h-13']} />}
   {as === 'textarea' && <textarea id={id} name={id} rows="5" required={required} data-error={errorId} class:list={[control, 'py-3']}></textarea>}
   {as === 'select' && <select id={id} name={id} required={required} data-error={errorId} class:list={[control, 'min-h-13']}><slot /></select>}
   {error && <p id={errorId} class="hidden font-bold text-danger-700 peer-user-invalid:block">{error}</p>}
